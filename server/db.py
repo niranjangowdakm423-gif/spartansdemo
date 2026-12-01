@@ -1,5 +1,5 @@
 """
-SQLite Database Layer for GPUShare Coordinator.
+SQLite Database Layer for Nexus Compute Coordinator.
 Stores users (company/provider), provider availability & hardware specs,
 jobs, bookings, tasks, verification logs, and billing ledger entries.
 """

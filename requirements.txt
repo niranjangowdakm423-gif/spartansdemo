@@ -1,4 +1,4 @@
-# GPUShare Shared Dependencies (Server & Agent)
+# Nexus Compute Shared Dependencies (Server & Agent)
 fastapi>=0.100.0
 uvicorn[standard]>=0.23.0
 websockets>=11.0

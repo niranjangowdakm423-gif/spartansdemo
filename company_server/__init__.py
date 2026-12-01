@@ -1,1 +1,1 @@
-"""Standalone AI Company Backend Server (runs on Laptop C) integrating with GPUShare Coordinator."""
+"""Standalone AI Company Backend Server (runs on Laptop C) integrating with Nexus Compute Coordinator."""

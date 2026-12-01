@@ -1,6 +1,6 @@
 """
 Standalone AI Company Backend Server ("company_server") — Runs on Laptop C.
-Integrates with the GPUShare Coordinator (Laptop A) over the LAN/hotspot.
+Integrates with the Nexus Compute Coordinator (Laptop A) over the LAN/hotspot.
 
 Flow:
 1. Company Server submits a calculation (`POST /submit-workload`) to `{COORDINATOR_URL}/api/company-server/ingest`
@@ -264,7 +264,7 @@ async def on_startup():
     pub = get_public_url()
     coord = CONFIG["coordinator_url"] or "(not set — pass --coordinator or COORDINATOR_URL)"
     print("==============================================================================")
-    print(" AI Company Backend Server (Laptop C) — Standalone GPUShare Client")
+    print(" AI Company Backend Server (Laptop C) — Standalone Nexus Compute Client")
     print("------------------------------------------------------------------------------")
     print(f" Bound Address   : 0.0.0.0:{CONFIG['port']}")
     print(f" Laptop C LAN IP : {lan_ip}")
@@ -399,7 +399,7 @@ async def submit_workload(req: SubmitWorkloadRequest):
 @app.post("/webhook/result")
 async def receive_webhook_result(payload: Dict[str, Any]):
     """
-    Secondary Result Retrieval: called directly by the GPUShare Coordinator (with retry)
+    Secondary Result Retrieval: called directly by the Nexus Compute Coordinator (with retry)
     as soon as the GPU Provider finishes the job.
     """
     job_id = int(payload.get("job_id", 0))
@@ -422,7 +422,7 @@ async def receive_webhook_result(payload: Dict[str, Any]):
 @app.get("/workload")
 def get_preset_workload(kind: str = Query("matmul")):
     """
-    Allows the GPUShare Company Portal on Laptop A to pull a workload directly from Laptop C,
+    Allows the Nexus Compute Company Portal on Laptop A to pull a workload directly from Laptop C,
     automatically tagging Laptop C's real `{PUBLIC_URL}/webhook/result` as the callback.
     """
     pub_url = get_public_url()
@@ -488,7 +488,7 @@ def company_server_dashboard():
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Company Backend Server (Laptop C) — GPUShare Client</title>
+  <title>AI Company Backend Server (Laptop C) — Nexus Compute Client</title>
   <style>
     :root { --bg:#0b0f19; --card:#131a2a; --alt:#182136; --border:#26324d; --text:#f1f5f9; --muted:#94a3b8; --blue:#3b82f6; --green:#10b981; --amber:#f59e0b; --red:#ef4444; --mono: ui-monospace, Menlo, Consolas, monospace; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -529,7 +529,7 @@ def company_server_dashboard():
 
   <div class="grid">
     <div class="card" style="margin-bottom:0;">
-      <h2>Dump Calculation to GPUShare Coordinator (POST /submit-workload)</h2>
+      <h2>Dump Calculation to Nexus Compute Coordinator (POST /submit-workload)</h2>
       <label>Workload Title</label>
       <input id="wlTitle" value="Laptop C Quant Tensor Multiply (A × B)" />
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -655,7 +655,7 @@ def main():
     parser.add_argument(
         "--coordinator",
         default=os.environ.get("COORDINATOR_URL", ""),
-        help="GPUShare Coordinator URL on Laptop A (e.g. http://10.168.20.38:8080)",
+        help="Nexus Compute Coordinator URL on Laptop A (e.g. http://10.168.20.38:8080)",
     )
     parser.add_argument(
         "--api-key",

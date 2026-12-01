@@ -1,5 +1,5 @@
 """
-Seed script for GPUShare demo.
+Seed script for Nexus Compute demo.
 Creates:
 - 1 Company account (`neurocorp` / `password123`) with $250.00 balance
 - 1 Provider account (`laptop_b_gamer` / `password123`) with default 00:00–23:59 availability
@@ -97,7 +97,7 @@ def ensure_seeded(force_reset: bool = False):
         )
 
     print("============================================================")
-    print(" GPUShare Database Seeded Successfully!")
+    print(" Nexus Compute Database Seeded Successfully!")
     print("------------------------------------------------------------")
     print(" Company Account : username='neurocorp'      | password='password123'")
     print(" Provider Account: username='laptop_b_gamer' | password='password123'")
@@ -108,7 +108,7 @@ def ensure_seeded(force_reset: bool = False):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Seed GPUShare SQLite database")
+    parser = argparse.ArgumentParser(description="Seed Nexus Compute SQLite database")
     parser.add_argument("--reset", action="store_true", help="Wipe existing DB and re-seed fresh demo data")
     args = parser.parse_args()
     ensure_seeded(force_reset=args.reset)

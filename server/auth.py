@@ -1,6 +1,6 @@
 """
 Authentication, JWT handling, HMAC-SHA256 signing, and Fernet envelope encryption
-for GPUShare Coordinator and Worker Agents.
+for Nexus Compute Coordinator and Worker Agents.
 """
 import hashlib
 import hmac

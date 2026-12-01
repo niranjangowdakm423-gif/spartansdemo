@@ -1,5 +1,5 @@
 """
-GPUShare Coordinator Main Application (FastAPI + SQLite + WebSockets + Task Scheduler).
+Nexus Compute Coordinator Main Application (FastAPI + SQLite + WebSockets + Task Scheduler).
 Runs on Laptop A (binds 0.0.0.0:8000 so Laptop B can connect over Wi-Fi/hotspot).
 """
 import asyncio
@@ -36,7 +36,7 @@ from server.workloads import (
     verify_worker_result,
 )
 
-app = FastAPI(title="GPUShare Coordinator & Marketplace API", version="1.0.0")
+app = FastAPI(title="Nexus Compute Coordinator & Marketplace API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -812,9 +812,9 @@ async def on_startup():
     scheduler_task = asyncio.create_task(scheduler_loop())
     lan_ip = get_lan_ip()
     port = get_server_port()
-    print(f"[GPUShare Coordinator] Bound to 0.0.0.0:{port} | LAN IP: http://{lan_ip}:{port}")
+    print(f"[Nexus Compute Coordinator] Bound to 0.0.0.0:{port} | LAN IP: http://{lan_ip}:{port}")
     if CONFIGURED_COMPANY_SERVER_URL:
-        print(f"[GPUShare Coordinator] Configured External Company Server: {CONFIGURED_COMPANY_SERVER_URL}")
+        print(f"[Nexus Compute Coordinator] Configured External Company Server: {CONFIGURED_COMPANY_SERVER_URL}")
 
 
 @app.on_event("shutdown")
@@ -850,7 +850,7 @@ def api_info():
     lan_ip = get_lan_ip()
     port = get_server_port()
     return {
-        "platform": "GPUShare Distributed Compute Marketplace",
+        "platform": "Nexus Compute Distributed Compute Marketplace",
         "lan_ip": lan_ip,
         "port": port,
         "coordinator_http": f"http://{lan_ip}:{port}",
@@ -1103,7 +1103,7 @@ def download_job_result(job_id: int):
     }
     return JSONResponse(
         content=result_payload,
-        headers={"Content-Disposition": f'attachment; filename="gpushare_job_{job_id}_result.json"'},
+        headers={"Content-Disposition": f'attachment; filename="nexus_compute_job_{job_id}_result.json"'},
     )
 
 
@@ -1124,13 +1124,13 @@ def book_job(
     if not provider_workers:
         raise HTTPException(
             status_code=400,
-            detail="Connect your Worker Agent first so GPUShare can verify your dedicated GPU hardware before booking a job.",
+            detail="Connect your Worker Agent first so Nexus Compute can verify your dedicated GPU hardware before booking a job.",
         )
     gpu_workers = [w for w in provider_workers if w.specs.get("has_gpu")]
     if not gpu_workers:
         raise HTTPException(
             status_code=400,
-            detail="HARDWARE REJECTED: Your laptop does NOT have a dedicated GPU! GPUShare strictly requires a dedicated GPU to accept or run jobs.",
+            detail="HARDWARE REJECTED: Your laptop does NOT have a dedicated GPU! Nexus Compute strictly requires a dedicated GPU to accept or run jobs.",
         )
 
     with get_db() as conn:
@@ -1600,7 +1600,7 @@ def api_company_server_ingest(
 ):
     """
     Webhook / Ingest API where an external Company Server (Laptop C) can directly POST/dump a calculation
-    (matrices A & B or neural network training dataset) onto GPUShare.
+    (matrices A & B or neural network training dataset) onto Nexus Compute.
     Requires `X-API-Key` header (or `api_key` in body).
     """
     provided_key = x_api_key or req.api_key
@@ -1735,7 +1735,7 @@ async def api_connect_company_server_and_pull(
 def api_mock_company_server_workload(kind: str = Query("matmul")):
     """
     Simulates an AI Company's internal production server endpoint that holds a pending tensor calculation
-    ready to be dumped onto GPUShare.
+    ready to be dumped onto Nexus Compute.
     """
     if kind == "training":
         return {

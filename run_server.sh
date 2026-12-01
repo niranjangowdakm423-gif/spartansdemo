@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# GPUShare Coordinator Server Startup Script (Runs on Laptop A)
+# Nexus Compute Coordinator Server Startup Script (Runs on Laptop A)
 # ==============================================================================
 set -e
 
 cd "$(dirname "$0")"
 
 if [ ! -d ".venv" ]; then
-  echo "[GPUShare] Creating Python virtual environment (.venv)..."
+  echo "[Nexus Compute] Creating Python virtual environment (.venv)..."
   python3 -m venv .venv
   .venv/bin/pip install --upgrade pip
   .venv/bin/pip install -r requirements.txt
@@ -36,7 +36,7 @@ export GPUSHARE_PORT="${PORT}"
 LAN_IP=$(.venv/bin/python -c "import socket; s=socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.connect(('8.8.8.8',80)); print(s.getsockname()[0]); s.close()" 2>/dev/null || echo "127.0.0.1")
 
 echo "=============================================================================="
-echo " GPUShare Coordinator Starting on Laptop A (0.0.0.0:${PORT})"
+echo " Nexus Compute Coordinator Starting on Laptop A (0.0.0.0:${PORT})"
 echo "------------------------------------------------------------------------------"
 echo " 1. Demo Hub (Open in Browser)       : http://127.0.0.1:${PORT}"
 echo " 2. AI Company Portal (Post Jobs)    : http://${LAN_IP}:${PORT}/company"

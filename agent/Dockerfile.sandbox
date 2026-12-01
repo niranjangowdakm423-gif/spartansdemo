@@ -1,4 +1,4 @@
-# GPUShare Isolated Worker Sandbox Container
+# Nexus Compute Isolated Worker Sandbox Container
 # Enforced at runtime by agent/worker.py with:
 #   docker run --rm -i --read-only --network none --tmpfs /tmp:rw,noexec,nosuid,size=64m \
 #              --cpus 2.0 --memory 2g --pids-limit 64 --cap-drop ALL --security-opt no-new-privileges \

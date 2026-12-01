@@ -1,1 +1,1 @@
-"""GPUShare Coordinator Server package."""
+"""Nexus Compute Coordinator Server package."""
