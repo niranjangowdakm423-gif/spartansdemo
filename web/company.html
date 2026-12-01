@@ -59,26 +59,32 @@
       </p>
 
       <div class="grid-2">
-        <!-- Option A: Pull from Remote Company Server Endpoint -->
+        <!-- Option A: Pull from Remote Company Server Endpoint (Laptop C) -->
         <div class="stat-box" style="background: rgba(7, 10, 18, 0.75);">
           <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; color: #93c5fd;">
-            1. Connect &amp; Pull Calculation Dump from Company Server URL
-          </div>
-          <div class="form-group" style="margin-bottom: 8px;">
-            <label>Company Server Workload Endpoint URL (GET JSON Dump)</label>
-            <input type="text" id="remoteCompanyServerUrl" value="http://127.0.0.1:8080/api/company-server/mock-workload?kind=matmul" />
+            1. Connect to Standalone Company Server (Laptop C)
           </div>
           <div class="grid-2" style="margin-bottom: 8px;">
             <div class="form-group" style="margin-bottom: 0;">
-              <label>Company Webhook Callback URL (POST Output Back)</label>
-              <input type="text" id="remoteCompanyCallbackUrl" value="http://127.0.0.1:8080/api/company-server/mock-receiver" />
+              <label>Company Server Base URL (Laptop C)</label>
+              <input type="text" id="companyServerBaseUrl" placeholder="http://<LAPTOP_C_IP>:8080" oninput="onCompanyServerBaseChange()" />
             </div>
             <div class="form-group" style="margin-bottom: 0;">
               <label>Preset Company Server Workloads</label>
               <select id="presetServerSelect" onchange="onPresetServerChange()">
-                <option value="matmul">Quant Server: 4×4 Matrix Multiply Dump</option>
-                <option value="training">ML Cluster: Neural Net Backprop Dump</option>
+                <option value="matmul">Laptop C: 4×4 Matrix Multiply Dump</option>
+                <option value="training">Laptop C: 8-Round MLP Training Dump</option>
               </select>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-bottom: 8px;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label>Workload Endpoint URL (GET JSON Dump)</label>
+              <input type="text" id="remoteCompanyServerUrl" placeholder="http://<LAPTOP_C_IP>:8080/workload?kind=matmul" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label>Webhook Callback URL (POST Output Back)</label>
+              <input type="text" id="remoteCompanyCallbackUrl" placeholder="http://<LAPTOP_C_IP>:8080/webhook/result" />
             </div>
           </div>
           <button type="button" class="btn btn-emerald" style="width: 100%;" onclick="connectAndPullFromCompanyServer()">
@@ -487,10 +493,27 @@
       await fetchLiveState();
     }
 
-    function onPresetServerChange() {
+    let companyServerInitialized = false;
+
+    function syncCompanyServerUrlsFromBase(baseUrl) {
+      const clean = (baseUrl || '').trim().replace(/\/+$/, '');
       const kind = document.getElementById('presetServerSelect').value;
-      document.getElementById('remoteCompanyServerUrl').value =
-        `${window.location.origin}/api/company-server/mock-workload?kind=${kind}`;
+      if (clean) {
+        localStorage.setItem('gpushare_company_server_url', clean);
+        document.getElementById('remoteCompanyServerUrl').value = `${clean}/workload?kind=${kind}`;
+        document.getElementById('remoteCompanyCallbackUrl').value = `${clean}/webhook/result`;
+      }
+    }
+
+    function onCompanyServerBaseChange() {
+      syncCompanyServerUrlsFromBase(document.getElementById('companyServerBaseUrl').value);
+    }
+
+    function onPresetServerChange() {
+      const base = document.getElementById('companyServerBaseUrl').value.trim();
+      if (base) {
+        syncCompanyServerUrlsFromBase(base);
+      }
     }
 
     async function connectAndPullFromCompanyServer() {
@@ -534,6 +557,14 @@
     function renderAll() {
       if (!latestState) return;
       const { users, jobs, workers, events, company_server_dumps, company_api_key, lan_ip, port } = latestState;
+
+      // Initialize configurable Company Server URL (Laptop C) once from server config or localStorage
+      if (!companyServerInitialized) {
+        const savedBase = localStorage.getItem('gpushare_company_server_url') || latestState.company_server_url || `http://${lan_ip}:8090`;
+        document.getElementById('companyServerBaseUrl').value = savedBase;
+        syncCompanyServerUrlsFromBase(savedBase);
+        companyServerInitialized = true;
+      }
 
       // Update curl webhook snippet with live LAN IP & port
       const srvPort = port || 8080;
@@ -851,10 +882,6 @@
     }
 
     (async () => {
-      document.getElementById('remoteCompanyServerUrl').value =
-        `${window.location.origin}/api/company-server/mock-workload?kind=matmul`;
-      document.getElementById('remoteCompanyCallbackUrl').value =
-        `${window.location.origin}/api/company-server/mock-receiver`;
       await ensureCompanyAuth();
       await fetchLiveState();
       setInterval(fetchLiveState, 1000);

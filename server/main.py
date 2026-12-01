@@ -188,7 +188,8 @@ global_events: List[Dict[str, Any]] = []
 
 # External Company Server Integration State (tracks calculation dumps & returned webhook outputs)
 company_server_dumps: List[Dict[str, Any]] = []
-COMPANY_API_KEY = os.environ.get("GPUSHARE_COMPANY_API_KEY", "gpushare-company-live-key-2026")
+COMPANY_API_KEY = os.environ.get("GPUSHARE_COMPANY_API_KEY", os.environ.get("COMPANY_API_KEY", "gpushare-company-live-key-2026"))
+CONFIGURED_COMPANY_SERVER_URL = os.environ.get("COMPANY_SERVER_URL", "").rstrip("/")
 
 
 def add_event_log(
@@ -744,6 +745,7 @@ async def _push_output_to_company_server(
     callback_url: str,
     output_summary: Dict[str, Any],
     worker_id: str,
+    max_retries: int = 3,
 ):
     payload = {
         "event": "calculation_completed",
@@ -754,20 +756,47 @@ async def _push_output_to_company_server(
         "output": output_summary,
         "timestamp": time.time(),
     }
-    try:
-        async with httpx.AsyncClient(timeout=8.0) as client:
-            resp = await client.post(callback_url, json=payload)
-        add_event_log(
-            "SUCCESS",
-            f"Pushed Customer PC output for Job #{job_id} back to Company Server ({callback_url} -> HTTP {resp.status_code})",
-            job_id=job_id,
-        )
-    except Exception as exc:
-        add_event_log(
-            "WARN",
-            f"Output for Job #{job_id} stored in Company Server Outbox (webhook {callback_url} unreachable: {exc})",
-            job_id=job_id,
-        )
+    headers = {
+        "Content-Type": "application/json",
+        "X-API-Key": COMPANY_API_KEY,
+    }
+    backoff_delays = [1.0, 2.0, 4.0]
+    last_err = None
+
+    for attempt in range(1, max_retries + 1):
+        try:
+            async with httpx.AsyncClient(timeout=8.0) as client:
+                resp = await client.post(callback_url, json=payload, headers=headers)
+            if 200 <= resp.status_code < 300:
+                for d in company_server_dumps:
+                    if d.get("job_id") == job_id:
+                        d["webhook_delivered"] = True
+                        d["webhook_attempts"] = attempt
+                        d["webhook_received_at"] = datetime.datetime.now().strftime("%H:%M:%S")
+                add_event_log(
+                    "SUCCESS",
+                    f"Webhook delivered Job #{job_id} output to Company Server ({callback_url} -> HTTP {resp.status_code} on attempt {attempt}/{max_retries})",
+                    job_id=job_id,
+                )
+                return
+            last_err = f"HTTP {resp.status_code}: {resp.text[:120]}"
+        except Exception as exc:
+            last_err = str(exc)
+
+        if attempt < max_retries:
+            delay = backoff_delays[min(attempt - 1, len(backoff_delays) - 1)]
+            add_event_log(
+                "WARN",
+                f"Webhook attempt {attempt}/{max_retries} to {callback_url} failed ({last_err}). Retrying in {delay:.0f}s...",
+                job_id=job_id,
+            )
+            await asyncio.sleep(delay)
+
+    add_event_log(
+        "WARN",
+        f"Webhook delivery to {callback_url} exhausted {max_retries} retries ({last_err}). Company Server can still retrieve via GET /jobs/{job_id}/result.",
+        job_id=job_id,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -781,6 +810,11 @@ async def on_startup():
     from server.seed import ensure_seeded
     ensure_seeded()
     scheduler_task = asyncio.create_task(scheduler_loop())
+    lan_ip = get_lan_ip()
+    port = get_server_port()
+    print(f"[GPUShare Coordinator] Bound to 0.0.0.0:{port} | LAN IP: http://{lan_ip}:{port}")
+    if CONFIGURED_COMPANY_SERVER_URL:
+        print(f"[GPUShare Coordinator] Configured External Company Server: {CONFIGURED_COMPANY_SERVER_URL}")
 
 
 @app.on_event("shutdown")
@@ -821,6 +855,7 @@ def api_info():
         "port": port,
         "coordinator_http": f"http://{lan_ip}:{port}",
         "coordinator_ws": f"ws://{lan_ip}:{port}/ws/worker",
+        "company_server_url": CONFIGURED_COMPANY_SERVER_URL,
         "whitelisted_tasks": sorted(list(ALLOWED_TASK_TYPES)),
         "connected_workers_count": len(connected_workers),
         "server_time_hhmm": datetime.datetime.now().strftime("%H:%M"),
@@ -1427,6 +1462,7 @@ def get_live_state(provider_id: Optional[int] = Query(None)):
         "lan_ip": get_lan_ip(),
         "port": get_server_port(),
         "company_api_key": COMPANY_API_KEY,
+        "company_server_url": CONFIGURED_COMPANY_SERVER_URL,
         "company_server_dumps": company_server_dumps[:25],
         "users": users,
         "profiles": profiles,
@@ -1557,15 +1593,15 @@ def _ingest_company_calculation_dump(
 
 
 @app.post("/api/company-server/ingest")
+@app.post("/jobs/submit")
 def api_company_server_ingest(
     req: CompanyServerIngestRequest,
     x_api_key: Optional[str] = Header(None),
 ):
     """
-    Webhook / Ingest API where an external Company Server can directly POST/dump a calculation
+    Webhook / Ingest API where an external Company Server (Laptop C) can directly POST/dump a calculation
     (matrices A & B or neural network training dataset) onto GPUShare.
-    GPUShare validates, splits into signed numeric blocks, sends to the Customer's PC,
-    and POSTs the Customer PC's computed output back to `callback_url` (or stores in outbox).
+    Requires `X-API-Key` header (or `api_key` in body).
     """
     provided_key = x_api_key or req.api_key
     if provided_key != COMPANY_API_KEY:
@@ -1580,22 +1616,68 @@ def api_company_server_ingest(
     if req.training_samples:
         cfg["custom_samples"] = req.training_samples
 
-    port = get_server_port()
-    default_cb = req.callback_url or f"http://127.0.0.1:{port}/api/company-server/mock-receiver"
     record = _ingest_company_calculation_dump(
         title=req.title,
         task_type=req.task_type,
         price_per_hour=req.price_per_hour,
         hours_needed=req.hours_needed,
         config=cfg,
-        source_server="External Company Server Push (POST /api/company-server/ingest)",
-        callback_url=default_cb,
+        source_server=req.callback_url or "External Company Server Push (POST /api/company-server/ingest)",
+        callback_url=req.callback_url,
         auto_dispatch=True,
     )
     return {
         "status": "ingested_and_dispatched",
+        "job_id": record["job_id"],
         "dump": record,
-        "result_poll_url": f"/api/jobs/{record['job_id']}/download",
+        "result_poll_url": f"/jobs/{record['job_id']}/result",
+    }
+
+
+@app.get("/jobs/{job_id}/result")
+@app.get("/api/jobs/{job_id}/result")
+def get_job_result_for_company_server(
+    job_id: int,
+    x_api_key: Optional[str] = Header(None),
+    api_key: Optional[str] = Query(None),
+):
+    """
+    Polling endpoint for external Company Servers (Laptop C).
+    Authenticated via `X-API-Key` header (or `?api_key=...`).
+    Returns live job progress while running, and the verified output once completed.
+    """
+    provided_key = x_api_key or api_key
+    if provided_key != COMPANY_API_KEY:
+        raise HTTPException(status_code=401, detail="Missing or invalid X-API-Key for Company Server")
+
+    with get_db() as conn:
+        job = row_to_dict(conn.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone())
+        if not job:
+            raise HTTPException(status_code=404, detail=f"Job #{job_id} not found")
+        tasks = rows_to_list(
+            conn.execute(
+                "SELECT assigned_worker_id, status FROM tasks WHERE job_id = ?", (job_id,)
+            ).fetchall()
+        )
+
+    workers_used = sorted({t["assigned_worker_id"] for t in tasks if t.get("assigned_worker_id")})
+    result_obj = json.loads(job["result_json"]) if job.get("result_json") else None
+    metrics_obj = json.loads(job.get("metrics_json") or "[]")
+
+    return {
+        "job_id": job["id"],
+        "title": job["title"],
+        "task_type": job["task_type"],
+        "status": job["status"],
+        "completed_tasks": job["completed_tasks"],
+        "total_tasks": job["total_tasks"],
+        "verified_count": job["verified_count"],
+        "cheating_detected": job["cheating_detected"],
+        "total_compute_seconds": round(job["total_compute_sec"], 4),
+        "total_cost_usd": round(job["total_cost"], 6),
+        "workers_used": workers_used,
+        "metrics": metrics_obj,
+        "result": result_obj,
     }
 
 
@@ -1605,7 +1687,7 @@ async def api_connect_company_server_and_pull(
     current_user: Dict[str, Any] = Depends(get_current_user),
 ):
     """
-    Called from the Company Portal UI: connects outbound to the Company's remote server URL,
+    Called from the Company Portal UI: connects outbound to the Company's remote server URL (Laptop C),
     fetches the calculation dump JSON, dispatches it to the Customer's PC, and returns the live tracking record.
     """
     if current_user["role"] != "company":
@@ -1634,8 +1716,7 @@ async def api_connect_company_server_and_pull(
     if "training_samples" in remote_data:
         cfg["custom_samples"] = remote_data["training_samples"]
 
-    port = get_server_port()
-    cb_url = req.callback_url or remote_data.get("callback_url") or f"http://127.0.0.1:{port}/api/company-server/mock-receiver"
+    cb_url = (req.callback_url or remote_data.get("callback_url") or "").strip() or None
 
     record = _ingest_company_calculation_dump(
         title=title,

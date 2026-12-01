@@ -106,3 +106,73 @@ On **Laptop B** (connected to the same Wi-Fi/hotspot):
 5. **Kill Switch & Anti-Cheat Demonstration**:
    - In the **Provider Portal**, click the big red **"PAUSE / DISCONNECT WORKER AGENT NOW"** kill switch during a running job to halt task execution immediately. Click again to resume.
    - Click **"Simulate Byzantine/Corrupted Tensor (Test Anti-Cheat)"** to inject a corrupted gradient/matrix on the next task and watch the Coordinator catch it (`ANTI-CHEAT ALERT: CHEAT DETECTED`), slash payout (`$0.00`), and automatically re-queue the task.
+
+
+---
+
+## Three-Laptop Demo (Laptop A = Coordinator, Laptop B = GPU Provider, Laptop C = AI Company Server)
+
+This setup demonstrates a **real external AI Company backend (`company_server`)** running on a third laptop (**Laptop C**) dumping calculations to the **GPUShare Coordinator** (**Laptop A**), which dispatches them to a **dedicated GPU Provider PC** (**Laptop B**) and returns the verified output back to Laptop C via **both polling (`GET /jobs/{id}/result`) and webhook (`POST /webhook/result` with retry)**.
+
+> Connect **Laptop A**, **Laptop B**, and **Laptop C** to the **same mobile hotspot** (recommended to avoid campus Wi-Fi client isolation).
+> Example IPs on the hotspot:
+> - **Laptop A (Coordinator)**: `10.168.20.10` (port `8080`)
+> - **Laptop B (GPU Provider PC)**: `10.168.20.11`
+> - **Laptop C (AI Company Backend Server)**: `10.168.20.12` (port `8080`)
+
+### Exact Startup Order & Commands
+
+#### 1. Laptop A — Start the GPUShare Coordinator Server
+```bash
+chmod +x run_server.sh run_agent.sh run_company_server.sh
+./run_server.sh
+```
+- Binds to `0.0.0.0:8080` and prints Laptop A's LAN IP (e.g., `http://10.168.20.10:8080`).
+- Open the **Company Portal** on Laptop A at `http://10.168.20.10:8080/company`.
+
+#### 2. Laptop B (Dedicated NVIDIA GPU) — Connect the Worker Agent
+```bash
+./run_agent.sh http://10.168.20.10:8080 1
+```
+*(On Windows: `python -m agent.worker --coordinator http://10.168.20.10:8080 --workers 1`)*
+- Connects outbound over WebSocket to Laptop A, verifies the dedicated NVIDIA GPU (`>= 1 GB` VRAM), and starts streaming live GPU/RAM telemetry.
+- Open the **Provider Portal** on Laptop B at `http://10.168.20.10:8080/provider`.
+
+#### 3. Laptop C — Start the Standalone AI Company Server (`company_server`)
+```bash
+./run_company_server.sh http://10.168.20.10:8080 8080
+```
+*(Or directly with Python / env vars on Linux, macOS, or Windows:*
+```bash
+COORDINATOR_URL=http://10.168.20.10:8080 \
+COMPANY_API_KEY=gpushare-company-live-key-2026 \
+PUBLIC_URL=http://10.168.20.12:8080 \
+python -m company_server.main --port 8080
+```
+*)*
+- Binds to `0.0.0.0:8080` and prints Laptop C's `PUBLIC_URL` (`http://10.168.20.12:8080`).
+- Open Laptop C's live dashboard in a browser at **`http://10.168.20.12:8080/`** and click **"Dump MatMul to Coordinator →"** (or send a `POST /submit-workload` via `curl`).
+- Watch the full lifecycle live in Laptop C's terminal and web dashboard:
+  `WORKLOAD_SENT` → `JOB_CREATED (#id)` → `PROVIDER_COMPUTING (Laptop B)` → `RESULT_RECEIVED (POLLING + WEBHOOK)` → `VERIFY:MATCH` (local NumPy recomputation confirms `max_abs_error ~ 0.0`)!
+
+*(You can also enter `http://10.168.20.12:8080` in Laptop A's Company Portal **"Company Server Base URL (Laptop C)"** field to pull workloads directly from Laptop C and push webhook results back to Laptop C.)*
+
+---
+
+### Firewall & Hotspot Troubleshooting Checklist
+
+- [ ] **Same Network / No AP Isolation**: Campus/college Wi-Fi (`172.16.x.x`) often enables **AP Client Isolation**, which blocks laptop-to-laptop traffic even when internet is fast. Use a **mobile phone hotspot** for all 3 laptops.
+- [ ] **Check Updated IP After Switching Networks**: Every time you switch Wi-Fi/hotspots, your IP changes! Re-check with:
+  - Linux: `hostname -I`
+  - macOS: `ipconfig getifaddr en0`
+  - Windows: `ipconfig` (IPv4 Address)
+- [ ] **Ubuntu / Linux Firewall (`ufw`)**: If `sudo ufw status` is active on Laptop A or Laptop C, allow the server port:
+  ```bash
+  sudo ufw allow 8080/tcp
+  ```
+- [ ] **Windows Defender Firewall**: If Laptop A or C is Windows, allow inbound TCP port `8080` on **Private networks** (or click **"Allow access"** when Python prompts) and set the hotspot Wi-Fi profile to **Private** in Windows Network Settings.
+- [ ] **Verify Connectivity Before Demo**: From Laptop C, run:
+  ```bash
+  curl http://10.168.20.10:8080/api/info
+  ```
+  If it returns JSON immediately, Laptop C can reach Laptop A cleanly!
