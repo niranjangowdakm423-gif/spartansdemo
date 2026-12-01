@@ -1,113 +1,94 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXUS COMPUTE | Decentralized GPU &amp; RAM Marketplace</title>
+  <title>Nexus Compute — Distributed Compute & Idle GPU Marketplace</title>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <a href="/" class="brand">
-      <div class="brand-icon-wrap">
-        <div class="brand-icon-inner">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
-        </div>
-      </div>
-      <div>
-        <div class="brand-title-row">
-          <span class="brand-name">NEXUS <span>COMPUTE</span></span>
-          <span class="mesh-pill"><span class="pulse-dot"></span><span id="liveNodesPill">MESH ONLINE</span></span>
-        </div>
-        <div class="brand-sub">Decentralized GPU &amp; RAM Network</div>
-      </div>
-    </a>
-
-    <nav class="nav-segment">
-      <a class="nav-pill active" href="/">Marketplace Hub</a>
-      <a class="nav-pill" href="/company">Consumer Studio (Company)</a>
-      <a class="nav-pill" href="/provider">Provider Hub (GPU PC)</a>
-    </nav>
-
+    <div class="brand">
+      <span class="brand-badge">Nexus Compute v1.0</span>
+      <span>Peer-to-Peer AI Compute Marketplace & Coordinator</span>
+    </div>
     <div class="nav-links">
-      <span class="badge badge-blue" id="serverClockBadge">Server Time: --:--</span>
+      <a class="nav-pill active" href="/">Demo Hub</a>
+      <a class="nav-pill" href="/company">AI Company Portal (Laptop A)</a>
+      <a class="nav-pill" href="/provider">PC Provider Portal (Laptop B)</a>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero-banner">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px; margin-bottom:20px;">
-        <div style="max-width:760px;">
-          <span class="badge badge-blue" style="margin-bottom:10px;">3-LAPTOP LIVE DISTRIBUTED COMPUTE MESH</span>
-          <h1 style="font-size:1.85rem; font-weight:800; letter-spacing:-0.02em; line-height:1.2; color:#fff;">
-            Monetize Idle Gaming GPUs. <span style="color:#22d3ee;">Verify Every Tensor.</span>
-          </h1>
-          <p style="color: var(--text-muted); font-size: 0.94rem; margin-top: 10px;">
-            Rent out idle dedicated GPUs &amp; RAM to AI companies with cryptographic task signing (<code style="color:#67e8f9;">matmul_chunk</code>, <code style="color:#67e8f9;">gradient_step</code>),
-            zero-mount sandbox isolation, spot-check anti-cheat verification, and per-second automated billing.
-          </p>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span>Two-Laptop Live Wi-Fi / Hotspot Demo Control Center</span>
         </div>
-        <span class="badge badge-green" id="lanIpBadge" style="font-size:0.78rem; padding:6px 12px;">Coordinator LAN IP: detecting...</span>
+        <span class="badge badge-green" id="serverClockBadge">Server Time: --:--</span>
       </div>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px;">
+        Rent out idle PC GPU/RAM to AI companies with cryptographic task signing (<code style="color:#93c5fd;">matmul_chunk</code>, <code style="color:#93c5fd;">gradient_step</code>),
+        zero-mount sandbox isolation, spot-check anti-cheat verification, and live per-second compute ledger billing.
+      </p>
 
       <div class="grid-2">
-        <div class="stat-box" style="border-color: rgba(0, 229, 255, 0.35);">
-          <div class="stat-label" style="color:#67e8f9;">Laptop A — Consumer Studio (AI Company)</div>
-          <div style="font-size: 1.12rem; font-weight: 700; margin: 6px 0;">
-            Post Signed Jobs, Connect Company Servers &amp; Watch Live Loss Curves
+        <div class="stat-box" style="border-color: rgba(59, 130, 246, 0.5);">
+          <div class="stat-label">Laptop A — AI Company & Coordinator Server</div>
+          <div style="font-size: 1.15rem; font-weight: 700; margin: 6px 0;">
+            Post Distributed AI Jobs & Watch Live Training Curves
           </div>
-          <p style="font-size: 0.83rem; color: var(--text-muted); margin-bottom: 14px;">
-            Pre-seeded Company Account: <code style="color:#67e8f9;">neurocorp</code> / <code style="color:#67e8f9;">password123</code> ($250.00 balance)
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+            Pre-seeded Company Account: <code>neurocorp</code> / <code>password123</code> ($250.00 balance)
           </p>
-          <a href="/company" class="btn btn-primary">Open Consumer Studio &rarr;</a>
+          <a href="/company" class="btn btn-primary">Open AI Company Portal &rarr;</a>
         </div>
 
-        <div class="stat-box" style="border-color: rgba(16, 185, 129, 0.38);">
-          <div class="stat-label" style="color:#34d399;">Laptop B — Provider Hub (GPU PC Owner)</div>
-          <div style="font-size: 1.12rem; font-weight: 700; margin: 6px 0;">
-            Auto-Detect Dedicated GPU, Inspect Privacy Proof &amp; Earn Live
+        <div class="stat-box" style="border-color: rgba(16, 185, 129, 0.5);">
+          <div class="stat-label">Laptop B — PC Provider Portal & Privacy Proof</div>
+          <div style="font-size: 1.15rem; font-weight: 700; margin: 6px 0;">
+            Auto-Detect GPU/RAM, Book Jobs, Verify Zero-Disk Access & Earn
           </div>
-          <p style="font-size: 0.83rem; color: var(--text-muted); margin-bottom: 14px;">
-            Pre-seeded Provider Account: <code style="color:#34d399;">laptop_b_gamer</code> / <code style="color:#34d399;">password123</code>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+            Pre-seeded Provider Account: <code>laptop_b_gamer</code> / <code>password123</code>
           </p>
-          <a href="/provider" class="btn btn-emerald">Open Provider Hub &rarr;</a>
+          <a href="/provider" class="btn btn-emerald">Open PC Provider Portal &rarr;</a>
         </div>
       </div>
-    </section>
+    </div>
 
     <div class="grid-2">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">Multi-Laptop Wi-Fi / Hotspot Quick Connect</div>
-          <span class="badge badge-blue">Zero Port Forwarding</span>
+          <div class="card-title">Step-by-Step Two-Laptop Wi-Fi Setup</div>
+          <span class="badge badge-blue" id="lanIpBadge">Coordinator IP: detecting...</span>
         </div>
-        <div style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 8px;">
-          <strong>1. On Laptop B (GPU Provider PC)</strong>, open the Provider Hub in a browser:
+        <div style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 10px;">
+          <strong>1. On Laptop B (Provider PC)</strong>, open the Provider Portal in a browser at:
         </div>
-        <div class="code-block" id="portalUrlBlock">http://detecting.../provider</div>
+        <div class="code-block" id="portalUrlBlock">http://127.0.0.1:8000/provider</div>
 
-        <div style="font-size: 0.84rem; color: var(--text-muted); margin: 12px 0 8px;">
-          <strong>2. On Laptop B (Dedicated NVIDIA GPU)</strong>, connect the outbound Worker Agent:
+        <div style="font-size: 0.86rem; color: var(--text-muted); margin: 12px 0 8px;">
+          <strong>2. On Laptop B (or locally)</strong>, connect 1 or N outbound Worker Agents (no port forwarding required):
         </div>
-        <div class="code-block" id="agentCmdBlock">./run_agent.sh http://detecting... 1</div>
+        <div class="code-block" id="agentCmdBlock">python -m agent.worker --coordinator http://127.0.0.1:8000 --username laptop_b_gamer --password password123 --workers 2</div>
 
-        <div style="font-size: 0.84rem; color: var(--text-muted); margin: 12px 0 8px;">
-          <strong>3. On Laptop C (Standalone AI Company Server)</strong>, launch the backend client:
+        <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 10px;">
+          Tip: Pass <code>--workers 1</code> vs <code>--workers 4</code> to demonstrate live multi-worker speedup on Distributed Matrix Multiplication or Data-Parallel MLP Training!
         </div>
-        <div class="code-block" id="companyServerCmdBlock">./run_company_server.sh http://detecting... 8080</div>
       </div>
 
       <div class="card privacy-panel">
         <div class="card-header">
-          <div class="card-title">Trust, Security &amp; Zero-Disk Privacy Proof</div>
+          <div class="card-title">Security & Privacy Guarantees (Zero Arbitrary Code)</div>
           <span class="badge badge-green">Enforced by Design</span>
         </div>
-        <ul style="font-size: 0.85rem; color: var(--text-main); padding-left: 18px; display: flex; flex-direction: column; gap: 9px;">
-          <li><strong>Cryptographic Whitelist Only:</strong> Server NEVER sends code, pickle, or shell commands. Only HMAC-SHA256 signed tasks (<code style="color:#67e8f9;">matmul_chunk</code>, <code style="color:#67e8f9;">gradient_step</code>) are accepted.</li>
-          <li><strong>Pure Numeric Tensor AST Gate:</strong> Every payload field is recursively validated as nested floats/ints before execution. File paths or strings are blocked immediately.</li>
-          <li><strong>Zero Host Filesystem Access:</strong> Sandbox runs read-only with <code style="color:#34d399;">--network none</code>, ephemeral scratch, and <strong>zero host volume mounts (<code>Mounts: []</code>)</strong>.</li>
-          <li><strong>Encrypted Wire Protocol:</strong> All WebSocket frames are encrypted &amp; authenticated with Fernet (AES-128-CBC + HMAC-SHA256).</li>
-          <li><strong>Spot-Check Anti-Cheat Verifier:</strong> Coordinator recomputes sample tasks locally and slashes cheating workers automatically.</li>
+        <ul style="font-size: 0.86rem; color: var(--text-main); padding-left: 18px; display: flex; flex-direction: column; gap: 8px;">
+          <li><strong>Cryptographic Whitelist Only:</strong> Server NEVER sends code, pickle, or shell commands. Only HMAC-SHA256 signed tasks of types <code>matmul_chunk</code> and <code>gradient_step</code> are accepted.</li>
+          <li><strong>Pure Numeric Tensor AST Gate:</strong> The worker validates that every payload field is a nested numeric array of floats/ints before execution. Any file path or string is rejected immediately.</li>
+          <li><strong>Zero Host Filesystem Access:</strong> Docker container runs with <code>--read-only --network none --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL</code> and <strong>zero host volume mounts (<code>Mounts: []</code>)</strong>.</li>
+          <li><strong>Encrypted Wire Protocol:</strong> All WebSocket messages are encrypted & authenticated with Fernet (AES-128-CBC + HMAC-SHA256).</li>
+          <li><strong>Spot-Check Anti-Cheat Verifier:</strong> Coordinator recomputes sample tasks (or compares redundant runs) and slashes cheating workers automatically.</li>
         </ul>
       </div>
     </div>
@@ -119,11 +100,10 @@
         const res = await fetch('/api/info');
         const info = await res.json();
         document.getElementById('serverClockBadge').textContent = `Server Time: ${info.server_time_hhmm}`;
-        document.getElementById('lanIpBadge').textContent = `Coordinator LAN: ${info.lan_ip}:${info.port || 8080}`;
-        document.getElementById('liveNodesPill').textContent = `${info.connected_workers_count} GPU NODE${info.connected_workers_count === 1 ? '' : 'S'} LIVE`;
+        document.getElementById('lanIpBadge').textContent = `Laptop A LAN IP: ${info.lan_ip}:${info.port || 8080}`;
         document.getElementById('portalUrlBlock').textContent = `${info.coordinator_http}/provider`;
-        document.getElementById('agentCmdBlock').textContent = `./run_agent.sh ${info.coordinator_http} 1`;
-        document.getElementById('companyServerCmdBlock').textContent = `./run_company_server.sh ${info.coordinator_http} 8080`;
+        document.getElementById('agentCmdBlock').textContent =
+          `./run_agent.sh ${info.coordinator_http} 2`;
       } catch (e) {}
     }
     loadInfo();

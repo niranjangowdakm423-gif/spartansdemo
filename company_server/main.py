@@ -488,44 +488,31 @@ def company_server_dashboard():
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXUS COMPUTE | AI Company Backend Server (Laptop C)</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>AI Company Backend Server (Laptop C) — Nexus Compute Client</title>
   <style>
-    :root { --bg:#070b14; --card:rgba(13,19,34,0.84); --alt:rgba(15,23,42,0.75); --border:rgba(30,41,59,0.92); --text:#f1f5f9; --muted:#94a3b8; --cyan:#00e5ff; --blue:#06b6d4; --green:#10b981; --amber:#f59e0b; --red:#f43f5e; --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace; }
+    :root { --bg:#0b0f19; --card:#131a2a; --alt:#182136; --border:#26324d; --text:#f1f5f9; --muted:#94a3b8; --blue:#3b82f6; --green:#10b981; --amber:#f59e0b; --red:#ef4444; --mono: ui-monospace, Menlo, Consolas, monospace; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body {
-      background-color:var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.08), transparent 36%),
-        radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.09), transparent 42%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-      background-size:100% 100%, 100% 100%, 48px 48px, 48px 48px;
-      background-attachment:fixed;
-      color:var(--text); font-family:"Inter",system-ui,sans-serif; padding:22px; max-width:1240px; margin:0 auto;
-    }
-    .header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding:16px 20px; border:1px solid var(--border); border-radius:14px; background:rgba(7,11,20,0.85); backdrop-filter:blur(18px); margin-bottom:20px; }
-    .badge { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px; font-size:0.73rem; font-weight:700; font-family:var(--mono); }
-    .b-blue { background:rgba(0,229,255,0.14); color:#67e8f9; border:1px solid rgba(0,229,255,0.35); }
-    .b-green { background:rgba(16,185,129,0.15); color:#34d399; border:1px solid rgba(16,185,129,0.38); }
-    .b-amber { background:rgba(245,158,11,0.16); color:#fbbf24; border:1px solid rgba(245,158,11,0.38); }
-    .b-red { background:rgba(244,63,94,0.16); color:#fb7185; border:1px solid rgba(244,63,94,0.4); }
-    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px; }
+    body { background:var(--bg); color:var(--text); font-family:Inter,system-ui,sans-serif; padding:20px; max-width:1200px; margin:0 auto; }
+    .header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:18px; }
+    .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:0.76rem; font-weight:700; font-family:var(--mono); }
+    .b-blue { background:rgba(59,130,246,0.18); color:#60a5fa; border:1px solid rgba(59,130,246,0.4); }
+    .b-green { background:rgba(16,185,129,0.18); color:#34d399; border:1px solid rgba(16,185,129,0.4); }
+    .b-amber { background:rgba(245,158,11,0.18); color:#fbbf24; border:1px solid rgba(245,158,11,0.4); }
+    .b-red { background:rgba(239,68,68,0.18); color:#f87171; border:1px solid rgba(239,68,68,0.4); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
     @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
-    .card { background:var(--card); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:18px; box-shadow:0 12px 32px rgba(0,0,0,0.35); }
-    h2 { font-size:0.98rem; margin-bottom:12px; color:#f8fafc; }
-    label { display:block; font-size:0.76rem; color:var(--muted); margin-bottom:5px; font-weight:600; }
-    input, textarea, select { width:100%; background:rgba(7,11,20,0.92); color:var(--text); border:1px solid var(--border); border-radius:9px; padding:9px 11px; font-family:var(--mono); font-size:0.8rem; margin-bottom:10px; }
-    input:focus, textarea:focus { outline:none; border-color:rgba(0,229,255,0.65); box-shadow:0 0 0 3px rgba(0,229,255,0.12); }
-    .btn { padding:10px 16px; border:none; border-radius:10px; font-weight:700; cursor:pointer; color:#fff; font-size:0.84rem; transition:all 0.18s; }
-    .btn-blue { background:linear-gradient(135deg,#06b6d4,#2563eb); box-shadow:0 6px 20px rgba(6,182,212,0.25); }
-    .btn-green { background:linear-gradient(135deg,#10b981,#059669); box-shadow:0 6px 20px rgba(16,185,129,0.25); }
-    .btn:hover { filter:brightness(1.1); transform:translateY(-1px); }
-    .log-box { background:rgba(5,8,16,0.94); border:1px solid var(--border); border-radius:10px; padding:12px; max-height:265px; overflow-y:auto; font-family:var(--mono); font-size:0.77rem; }
-    .log-row { padding:5px 0; border-bottom:1px solid rgba(30,41,59,0.45); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:16px; }
+    h2 { font-size:1rem; margin-bottom:10px; }
+    label { display:block; font-size:0.78rem; color:var(--muted); margin-bottom:4px; }
+    input, textarea, select { width:100%; background:#070a12; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px; font-family:var(--mono); font-size:0.8rem; margin-bottom:10px; }
+    .btn { padding:10px 16px; border:none; border-radius:7px; font-weight:700; cursor:pointer; color:#fff; font-size:0.86rem; }
+    .btn-blue { background:var(--blue); }
+    .btn-green { background:var(--green); }
+    .log-box { background:#070a12; border:1px solid var(--border); border-radius:8px; padding:10px; max-height:260px; overflow-y:auto; font-family:var(--mono); font-size:0.78rem; }
+    .log-row { padding:4px 0; border-bottom:1px solid rgba(38,50,77,0.4); }
     table { width:100%; border-collapse:collapse; font-size:0.83rem; }
-    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid rgba(30,41,59,0.75); }
-    th { color:var(--muted); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; }
+    th, td { text-align:left; padding:8px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:0.74rem; text-transform:uppercase; }
   </style>
 </head>
 <body>
