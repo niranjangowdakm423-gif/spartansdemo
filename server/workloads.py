@@ -1,5 +1,5 @@
 """
-Demonstration Distributed Compute Workloads & Anti-Cheat Verifier for Nexus Compute.
+Demonstration Distributed Compute Workloads & Anti-Cheat Verifier for NEXUS COMPUTE.
 1. matmul_chunk: Splits a large matrix multiplication C = A @ B into 2D block tasks (row_slice of A, col_slice of B).
    Assembles the blocks and verifies against local PyTorch/NumPy matrix multiplication.
 2. gradient_step: Data-parallel MLP training on a synthetic non-linear 4-class spiral/cluster dataset (or MNIST-like 64D features).

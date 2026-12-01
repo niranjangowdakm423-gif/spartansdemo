@@ -1,6 +1,6 @@
-# Nexus Compute — Peer-to-Peer Idle GPU/RAM Marketplace & Distributed Compute Platform
+# NEXUS COMPUTE — Peer-to-Peer Idle GPU/RAM Marketplace & Distributed Compute Platform
 
-**Nexus Compute** is a working prototype of a two-sided marketplace + distributed compute coordinator where PC owners rent out idle GPU/RAM to AI companies. It is designed to be demoed live on **two laptops connected to the same Wi-Fi network or mobile hotspot**:
+**NEXUS COMPUTE** is a working prototype of a two-sided marketplace + distributed compute coordinator where PC owners rent out idle GPU/RAM to AI companies. It is designed to be demoed live on **two laptops connected to the same Wi-Fi network or mobile hotspot**:
 - **Laptop A**: Runs the **Coordinator Backend** (FastAPI + SQLite + WebSockets + Anti-Cheat Verifier + Billing Ledger) and the **AI Company Portal**.
 - **Laptop B**: Runs the **Outbound Worker Agent** (PyTorch GPU/CPU sandbox executor) and opens the **PC Provider Portal**.
 
@@ -9,7 +9,7 @@
 ## Architecture & Folder Structure
 
 ```text
-SPartans/
+NEXUS COMPUTE/
 ├── server/
 │   ├── __init__.py
 │   ├── main.py          # FastAPI REST + WebSocket coordinator, time-window scheduler, ledger
@@ -112,7 +112,7 @@ On **Laptop B** (connected to the same Wi-Fi/hotspot):
 
 ## Three-Laptop Demo (Laptop A = Coordinator, Laptop B = GPU Provider, Laptop C = AI Company Server)
 
-This setup demonstrates a **real external AI Company backend (`company_server`)** running on a third laptop (**Laptop C**) dumping calculations to the **Nexus Compute Coordinator** (**Laptop A**), which dispatches them to a **dedicated GPU Provider PC** (**Laptop B**) and returns the verified output back to Laptop C via **both polling (`GET /jobs/{id}/result`) and webhook (`POST /webhook/result` with retry)**.
+This setup demonstrates a **real external AI Company backend (`company_server`)** running on a third laptop (**Laptop C**) dumping calculations to the **NEXUS COMPUTE Coordinator** (**Laptop A**), which dispatches them to a **dedicated GPU Provider PC** (**Laptop B**) and returns the verified output back to Laptop C via **both polling (`GET /jobs/{id}/result`) and webhook (`POST /webhook/result` with retry)**.
 
 > Connect **Laptop A**, **Laptop B**, and **Laptop C** to the **same mobile hotspot** (recommended to avoid campus Wi-Fi client isolation).
 > Example IPs on the hotspot:
@@ -122,7 +122,7 @@ This setup demonstrates a **real external AI Company backend (`company_server`)*
 
 ### Exact Startup Order & Commands
 
-#### 1. Laptop A — Start the Nexus Compute Coordinator Server
+#### 1. Laptop A — Start the NEXUS COMPUTE Coordinator Server
 ```bash
 chmod +x run_server.sh run_agent.sh run_company_server.sh
 ./run_server.sh

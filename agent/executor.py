@@ -1,5 +1,5 @@
 """
-Isolated Task Executor for Nexus Compute Worker Agent.
+Isolated Task Executor for NEXUS COMPUTE Worker Agent.
 INVOKED ONLY INSIDE THE SANDBOX (either a zero-mount read-only Docker container or a restricted
 subprocess with sanitized environment, empty tmpdir, and hard OS resource limits).
 
@@ -196,7 +196,7 @@ def main():
 
         if not has_dedicated_gpu():
             raise RuntimeError(
-                "HARDWARE REJECTION: No dedicated GPU detected on this laptop! Nexus Compute strictly requires a dedicated GPU to execute compute tasks."
+                "HARDWARE REJECTION: No dedicated GPU detected on this laptop! NEXUS COMPUTE strictly requires a dedicated GPU to execute compute tasks."
             )
 
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

@@ -1,6 +1,6 @@
 """
 Standalone AI Company Backend Server ("company_server") — Runs on Laptop C.
-Integrates with the Nexus Compute Coordinator (Laptop A) over the LAN/hotspot.
+Integrates with the NEXUS COMPUTE Coordinator (Laptop A) over the LAN/hotspot.
 
 Flow:
 1. Company Server submits a calculation (`POST /submit-workload`) to `{COORDINATOR_URL}/api/company-server/ingest`
@@ -264,7 +264,7 @@ async def on_startup():
     pub = get_public_url()
     coord = CONFIG["coordinator_url"] or "(not set — pass --coordinator or COORDINATOR_URL)"
     print("==============================================================================")
-    print(" AI Company Backend Server (Laptop C) — Standalone Nexus Compute Client")
+    print(" AI Company Backend Server (Laptop C) — Standalone NEXUS COMPUTE Client")
     print("------------------------------------------------------------------------------")
     print(f" Bound Address   : 0.0.0.0:{CONFIG['port']}")
     print(f" Laptop C LAN IP : {lan_ip}")
@@ -399,7 +399,7 @@ async def submit_workload(req: SubmitWorkloadRequest):
 @app.post("/webhook/result")
 async def receive_webhook_result(payload: Dict[str, Any]):
     """
-    Secondary Result Retrieval: called directly by the Nexus Compute Coordinator (with retry)
+    Secondary Result Retrieval: called directly by the NEXUS COMPUTE Coordinator (with retry)
     as soon as the GPU Provider finishes the job.
     """
     job_id = int(payload.get("job_id", 0))
@@ -422,7 +422,7 @@ async def receive_webhook_result(payload: Dict[str, Any]):
 @app.get("/workload")
 def get_preset_workload(kind: str = Query("matmul")):
     """
-    Allows the Nexus Compute Company Portal on Laptop A to pull a workload directly from Laptop C,
+    Allows the NEXUS COMPUTE Company Portal on Laptop A to pull a workload directly from Laptop C,
     automatically tagging Laptop C's real `{PUBLIC_URL}/webhook/result` as the callback.
     """
     pub_url = get_public_url()
@@ -488,7 +488,7 @@ def company_server_dashboard():
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Company Backend Server (Laptop C) — Nexus Compute Client</title>
+  <title>AI Company Backend Server (Laptop C) — NEXUS COMPUTE Client</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;800;900&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
@@ -853,7 +853,7 @@ def main():
     parser.add_argument(
         "--coordinator",
         default=os.environ.get("COORDINATOR_URL", ""),
-        help="Nexus Compute Coordinator URL on Laptop A (e.g. http://10.168.20.38:8080)",
+        help="NEXUS COMPUTE Coordinator URL on Laptop A (e.g. http://10.168.20.38:8080)",
     )
     parser.add_argument(
         "--api-key",

@@ -1,1 +1,1 @@
-"""Nexus Compute Worker Agent package (runs on Laptop B / Provider PC)."""
+"""NEXUS COMPUTE Worker Agent package (runs on Laptop B / Provider PC)."""

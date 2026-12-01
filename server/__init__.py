@@ -1,1 +1,1 @@
-"""Nexus Compute Coordinator Server package."""
+"""NEXUS COMPUTE Coordinator Server package."""

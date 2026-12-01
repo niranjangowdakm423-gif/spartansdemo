@@ -1,5 +1,5 @@
 """
-Nexus Compute Worker Agent (runs on Laptop B — or N worker instances across laptops).
+NEXUS COMPUTE Worker Agent (runs on Laptop B — or N worker instances across laptops).
 Connects OUTBOUND to the Coordinator via WebSocket (no port forwarding needed).
 
 Key Features:
@@ -477,7 +477,7 @@ async def run_worker_instance(
     use_docker, mode_name, privacy_proof = check_docker_sandbox_available(force_subprocess=force_subprocess)
 
     print("==================================================================")
-    print(f" Nexus Compute Worker Agent [{worker_id}]")
+    print(f" NEXUS COMPUTE Worker Agent [{worker_id}]")
     print("------------------------------------------------------------------")
     print(f" Coordinator URL : {coordinator_http}")
     print(f" Provider User   : {username}")
@@ -493,7 +493,7 @@ async def run_worker_instance(
     if not specs["has_gpu"]:
         print(
             f"\n[ERROR] HARDWARE BLOCK [{worker_id}]: NO DEDICATED GPU DETECTED ON THIS LAPTOP!\n"
-            f"        Nexus Compute strictly requires a dedicated NVIDIA GPU (>= 1 GB VRAM).\n"
+            f"        NEXUS COMPUTE strictly requires a dedicated NVIDIA GPU (>= 1 GB VRAM).\n"
             f"        Refusing to connect or execute jobs on a CPU-only laptop. Exiting immediately.\n"
         )
         sys.exit(1)
@@ -701,7 +701,7 @@ async def run_multi_workers(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Nexus Compute Outbound Worker Agent (Laptop B)")
+    parser = argparse.ArgumentParser(description="NEXUS COMPUTE Outbound Worker Agent (Laptop B)")
     parser.add_argument(
         "--coordinator",
         default=os.environ.get("GPUSHARE_COORDINATOR", "http://127.0.0.1:8080"),
@@ -748,7 +748,7 @@ def main():
         print("------------------------------------------------------------------")
         print(f" Hostname : {startup_specs.get('hostname')}")
         print(f" System   : CPU-Only ({startup_specs.get('cpu_cores')} threads, {startup_specs.get('ram_gb')} GB RAM)")
-        print(" Policy   : Nexus Compute strictly requires a dedicated NVIDIA GPU (>= 1 GB VRAM).")
+        print(" Policy   : NEXUS COMPUTE strictly requires a dedicated NVIDIA GPU (>= 1 GB VRAM).")
         print(" Action   : Refusing to connect or execute jobs. Exiting immediately.")
         print("==================================================================")
         sys.exit(1)
@@ -765,7 +765,7 @@ def main():
             )
         )
     except KeyboardInterrupt:
-        print("\n[Nexus Compute Agent] Shutting down cleanly.")
+        print("\n[NEXUS COMPUTE Agent] Shutting down cleanly.")
 
 
 if __name__ == "__main__":

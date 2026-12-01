@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Nexus Compute Standalone AI Company Backend Server Startup Script (Runs on Laptop C)
+# NEXUS COMPUTE Standalone AI Company Backend Server Startup Script (Runs on Laptop C)
 # Usage:
 #   ./run_company_server.sh <COORDINATOR_URL> [PORT]
 # Example (3-laptop demo on same Wi-Fi/hotspot):
