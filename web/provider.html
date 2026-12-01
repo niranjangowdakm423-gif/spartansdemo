@@ -4,187 +4,223 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PC Provider Portal — Nexus Compute Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;800;900&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-badge" style="background: linear-gradient(135deg, #10b981, #059669);">Provider Portal</span>
-      <span>Nexus Compute Idle GPU / RAM Provider Console (Laptop B)</span>
+      <span class="brand-wordmark">Nexus Compute</span>
+      <span class="brand-badge">Provider Portal</span>
+      <span class="brand-subtitle">Idle GPU / RAM Provider Console (Laptop B)</span>
     </div>
-    <div class="nav-links">
-      <span class="badge badge-blue" id="providerUserBadge">Authenticating...</span>
-      <span class="badge badge-green" id="providerEarningsBadge">Earnings: $0.0000</span>
+    <nav class="nav-links" aria-label="Provider portal navigation">
+      <span class="badge badge-blue" id="providerUserBadge" aria-live="polite">Authenticating...</span>
+      <span class="badge badge-green" id="providerEarningsBadge" aria-live="polite">Earnings: $0.0000</span>
       <a class="nav-pill" href="/">Demo Hub</a>
       <a class="nav-pill" href="/company">AI Company Portal</a>
-      <a class="nav-pill active" href="/provider">PC Provider Portal</a>
-    </div>
+      <a class="nav-pill active" href="/provider" aria-current="page">PC Provider Portal</a>
+    </nav>
   </header>
 
   <main class="container">
+    <!-- Compact Editorial Page Header -->
+    <section class="page-hero-compact" aria-labelledby="providerHeroTitle">
+      <div class="hero-kicker-row">
+        <span class="editorial-kicker">Laptop B — Hardware Host, Privacy Proof &amp; Earnings Ledger</span>
+        <span class="badge badge-green">Zero-Mount Sandbox</span>
+      </div>
+      <h1 class="hero-display-compact" id="providerHeroTitle">
+        PC PROVIDER <span class="hero-outline">PORTAL</span>
+      </h1>
+    </section>
+
     <!-- Big Kill Switch + Hardware Telemetry Bar -->
-    <div class="grid-2" style="margin-bottom: 18px;">
-      <div class="card" style="margin-bottom: 0; display: flex; flex-direction: column; justify-content: space-between;">
+    <section class="grid-2 mb-lg" aria-label="Hardware Kill Switch and Telemetry">
+      <article class="card card-tight">
         <div>
-          <div class="card-header" style="margin-bottom: 8px;">
-            <div class="card-title">Instant Hardware Kill Switch</div>
-            <span class="badge badge-green" id="killswitchStateBadge">STATUS: ACTIVE</span>
+          <div class="card-header">
+            <h2 class="card-title">
+              <span class="section-index">01 /</span>
+              <span>Instant Hardware Kill Switch</span>
+            </h2>
+            <span class="badge badge-green" id="killswitchStateBadge" aria-live="polite">STATUS: ACTIVE</span>
           </div>
-          <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">
+          <p class="text-sm text-muted mb-md">
             One click halts all incoming tasks immediately, sends an encrypted pause control frame to your Worker Agent, and returns in-flight tasks to the Coordinator queue.
           </p>
         </div>
         <button id="killswitchBtn" class="killswitch-btn killswitch-active" onclick="toggleKillSwitch()">
           PAUSE / DISCONNECT WORKER AGENT NOW
         </button>
-      </div>
+      </article>
 
-      <div class="card" style="margin-bottom: 0;">
-        <div class="card-header" style="margin-bottom: 10px;">
-          <div class="card-title">Auto-Detected Machine &amp; Live Telemetry</div>
-          <span class="badge badge-blue" id="detectedDeviceName">Waiting for Agent...</span>
-        </div>
-        <div class="grid-3">
-          <div class="stat-box">
-            <div class="stat-label">GPU / Compute Util</div>
-            <div class="stat-value" id="teleUtil">0.0%</div>
-            <div class="progress-track" style="margin-top:6px;">
-              <div class="progress-fill" id="teleUtilBar" style="width: 0%;"></div>
+      <article class="card card-tight">
+        <div>
+          <div class="card-header">
+            <h2 class="card-title">
+              <span class="section-index">02 /</span>
+              <span>Auto-Detected Machine &amp; Telemetry</span>
+            </h2>
+            <span class="badge badge-blue" id="detectedDeviceName" aria-live="polite">Waiting for Agent...</span>
+          </div>
+          <div class="grid-3">
+            <div class="stat-box">
+              <div class="stat-label">GPU / Compute Util</div>
+              <div class="stat-value" id="teleUtil">0.0%</div>
+              <div class="progress-track mt-sm">
+                <div class="progress-fill" id="teleUtilBar" style="width: 0%;"></div>
+              </div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Core Temperature</div>
+              <div class="stat-value" id="teleTemp">42.0°C</div>
+              <div class="stat-meta mt-sm" id="teleCores">CPU/GPU Thermal</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">System RAM Usage</div>
+              <div class="stat-value" id="teleRam">0.0 GB</div>
+              <div class="progress-track mt-sm">
+                <div class="progress-fill" id="teleRamBar" style="width: 0%;"></div>
+              </div>
             </div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Core Temperature</div>
-            <div class="stat-value" id="teleTemp">42.0°C</div>
-            <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 4px;" id="teleCores">CPU/GPU Thermal</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">System RAM Usage</div>
-            <div class="stat-value" id="teleRam">0.0 GB</div>
-            <div class="progress-track" style="margin-top:6px;">
-              <div class="progress-fill" id="teleRamBar" style="width: 0%;"></div>
-            </div>
-          </div>
         </div>
-        <div id="connectAgentHint" style="margin-top: 10px; padding: 8px 10px; background: #070a12; border: 1px dashed rgba(59,130,246,0.5); border-radius: 6px; font-size: 0.78rem; color: var(--text-muted);">
+        <div id="connectAgentHint" class="hint-box">
           <div><strong>To connect this laptop's GPU</strong>, run in a terminal on this laptop:</div>
-          <code id="connectAgentCmdLinux" style="display:block; color:#93c5fd; margin-top:4px; font-family:var(--mono);">./run_agent.sh http://127.0.0.1:8080 1</code>
-          <code id="connectAgentCmdWin" style="display:block; color:#6ee7b7; margin-top:2px; font-family:var(--mono);">python -m agent.worker --coordinator http://127.0.0.1:8080 --workers 1</code>
+          <code id="connectAgentCmdLinux" class="mono text-light" style="display:block; margin-top: var(--space-1);">./run_agent.sh http://127.0.0.1:8080 1</code>
+          <code id="connectAgentCmdWin" class="mono text-accent" style="display:block; margin-top: var(--space-1);">python -m agent.worker --coordinator http://127.0.0.1:8080 --workers 1</code>
         </div>
-      </div>
-    </div>
+      </article>
+    </section>
 
     <div class="grid-2">
       <!-- Left Column: Visual Privacy Proof Panel & Availability Window Config -->
       <div>
-        <div class="card privacy-panel">
+        <section class="card privacy-panel" aria-labelledby="privacyProofTitle">
           <div class="card-header">
-            <div class="card-title">
-              <span>Privacy Proof &amp; Zero-Disk Access Inspector</span>
-            </div>
-            <span class="badge badge-green" id="isolationModeBadge">SANDBOX VERIFIED</span>
+            <h2 class="card-title" id="privacyProofTitle">
+              <span class="section-index">03 /</span>
+              <span>Privacy Proof &amp; Zero-Disk Inspector</span>
+            </h2>
+            <span class="badge badge-green" id="isolationModeBadge" aria-live="polite">SANDBOX VERIFIED</span>
           </div>
 
-          <div id="reducedIsolationWarning" class="warning-banner" style="display: none;"></div>
+          <div id="reducedIsolationWarning" class="warning-banner" style="display: none;" role="alert"></div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
-            <div class="stat-box" style="background: rgba(7, 10, 18, 0.75);">
+          <div class="grid-2 mb-md">
+            <div class="stat-box">
               <div class="stat-label">Container Host Volume Mounts</div>
-              <div class="stat-value" style="color: #34d399; font-size: 1.15rem;" id="proofMounts">[] (0 Mounts)</div>
-              <div style="font-size: 0.75rem; color: var(--text-muted);">Zero access to personal files/disk</div>
+              <div class="stat-value-compact text-accent" id="proofMounts">[] (0 Mounts)</div>
+              <div class="stat-meta">Zero access to personal files/disk</div>
             </div>
-            <div class="stat-box" style="background: rgba(7, 10, 18, 0.75);">
+            <div class="stat-box">
               <div class="stat-label">Whitelisted Signed Operations</div>
-              <div class="stat-value" style="color: #93c5fd; font-size: 0.95rem; margin-top: 8px;" id="proofWhitelist">matmul_chunk, gradient_step</div>
-              <div style="font-size: 0.75rem; color: var(--text-muted);">All other task types rejected</div>
+              <div class="stat-value-compact" id="proofWhitelist">matmul_chunk, gradient_step</div>
+              <div class="stat-meta">All other task types rejected</div>
             </div>
           </div>
 
-          <!-- Clean Visual Security Checklist Table (replaces ugly raw JSON dump) -->
-          <table style="background: rgba(7, 10, 18, 0.65); border-radius: 8px; overflow: hidden; margin-bottom: 10px; font-size: 0.81rem;">
+          <!-- Clean Visual Security Checklist Table -->
+          <table class="sub-panel mb-md" style="padding: 0;">
             <tbody>
               <tr>
-                <td style="color: var(--text-muted); width: 42%;">Arbitrary Code / Shell Exec</td>
-                <td><span class="badge badge-green">BLOCKED</span> <span style="font-size:0.77rem;">HMAC-SHA256 Signed Whitelist Only</span></td>
+                <td class="text-muted" style="width: 42%;">Arbitrary Code / Shell Exec</td>
+                <td><span class="badge badge-green">BLOCKED</span> <span class="text-xs text-light">HMAC-SHA256 Signed Whitelist Only</span></td>
               </tr>
               <tr>
-                <td style="color: var(--text-muted);">Payload Validation Gate</td>
-                <td><span class="badge badge-green">ACTIVE</span> <span style="font-size:0.77rem;">Strict Numeric Tensor AST Check (No Paths)</span></td>
+                <td class="text-muted">Payload Validation Gate</td>
+                <td><span class="badge badge-green">ACTIVE</span> <span class="text-xs text-light">Strict Numeric Tensor AST Check (No Paths)</span></td>
               </tr>
               <tr>
-                <td style="color: var(--text-muted);">Filesystem &amp; Scratch Space</td>
+                <td class="text-muted">Filesystem &amp; Scratch Space</td>
                 <td><span class="badge badge-blue" id="proofScratch">Read-Only Root + Ephemeral Scratch</span></td>
               </tr>
               <tr>
-                <td style="color: var(--text-muted);">Network &amp; Wire Encryption</td>
+                <td class="text-muted">Network &amp; Wire Encryption</td>
                 <td><span class="badge badge-green">Fernet AES-128-CBC + HMAC-SHA256</span></td>
               </tr>
             </tbody>
           </table>
 
-          <details style="margin-bottom: 10px; font-size: 0.78rem; color: var(--text-muted);">
-            <summary style="cursor: pointer; user-select: none;">Inspect Raw Sandbox Attestation Payload (Optional)</summary>
-            <div class="code-block" id="privacyProofJson" style="font-size: 0.75rem; margin-top: 6px;"></div>
+          <details class="mb-md">
+            <summary>Inspect Raw Sandbox Attestation Payload (Optional)</summary>
+            <div class="code-block mt-sm" id="privacyProofJson"></div>
           </details>
 
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-            <span style="font-size: 0.78rem; color: var(--text-muted);">
+          <div class="row-between">
+            <span class="text-xs text-muted">
               Want to prove the Coordinator catches tampered tensors?
             </span>
-            <button class="btn btn-amber" style="padding: 5px 11px; font-size: 0.78rem;" onclick="armCheatSimulation()">
+            <button type="button" class="btn btn-amber btn-sm" onclick="armCheatSimulation()">
               Simulate Byzantine/Corrupted Tensor (Test Anti-Cheat)
             </button>
           </div>
-        </div>
+        </section>
 
-        <div class="card">
+        <section class="card" aria-labelledby="availabilityTitle">
           <div class="card-header">
-            <div class="card-title">Set Available Hours &amp; Time Slot Enforcement</div>
-            <span class="badge badge-blue" id="serverTimeNow">Server Time: --:--</span>
+            <h2 class="card-title" id="availabilityTitle">
+              <span class="section-index">04 /</span>
+              <span>Available Hours &amp; Slot Enforcement</span>
+            </h2>
+            <span class="badge badge-blue" id="serverTimeNow" aria-live="polite">Server Time: --:--</span>
           </div>
-          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">
-            The Coordinator enforces that tasks are <strong>only dispatched inside your declared availability window and booked job slot</strong>. Try setting a future slot (e.g. <code>23:50</code>–<code>23:59</code>) to watch the scheduler hold task dispatch!
+          <p class="text-xs text-muted mb-md">
+            The Coordinator enforces that tasks are <strong>only dispatched inside your declared availability window and booked job slot</strong>. Try setting a future slot (e.g. <code class="inline-code">23:50</code>–<code class="inline-code">23:59</code>) to watch the scheduler hold task dispatch.
           </p>
           <form onsubmit="saveAvailability(event)" class="grid-3" style="align-items: end;">
             <div class="form-group" style="margin-bottom: 0;">
-              <label>Available From (HH:MM)</label>
+              <label for="availStart">Available From (HH:MM)</label>
               <input type="text" id="availStart" value="00:00" required />
             </div>
             <div class="form-group" style="margin-bottom: 0;">
-              <label>Available Until (HH:MM)</label>
+              <label for="availEnd">Available Until (HH:MM)</label>
               <input type="text" id="availEnd" value="23:59" required />
             </div>
-            <button type="submit" class="btn btn-primary" style="height: 38px;">
+            <button type="submit" class="btn btn-primary btn-full">
               Update Time Window
             </button>
           </form>
-        </div>
+        </section>
       </div>
 
       <!-- Right Column: Open Jobs Marketplace (One Active Booking at a Time!) + Live Task Log & Earnings -->
       <div>
-        <div class="card">
+        <section class="card" aria-labelledby="marketplaceTitle">
           <div class="card-header">
-            <div class="card-title">Open Jobs Marketplace — Browse &amp; Accept</div>
-            <span class="badge badge-purple" id="bookingRuleBadge">1 Active Job at a Time</span>
+            <h2 class="card-title" id="marketplaceTitle">
+              <span class="section-index">05 /</span>
+              <span>Open Jobs Marketplace</span>
+            </h2>
+            <span class="badge badge-purple" id="bookingRuleBadge" aria-live="polite">1 Active Job at a Time</span>
           </div>
-          <div id="openJobsContainer"></div>
-        </div>
+          <div id="openJobsContainer" aria-live="polite"></div>
+        </section>
 
-        <div class="card">
+        <section class="card" aria-labelledby="taskLogTitle">
           <div class="card-header">
-            <div class="card-title">Live Task Execution Log &amp; Earnings Stream</div>
-            <span class="badge badge-green" id="totalTasksEarnedBadge">0 Tasks Completed</span>
+            <h2 class="card-title" id="taskLogTitle">
+              <span class="section-index">06 /</span>
+              <span>Live Task Log &amp; Earnings Stream</span>
+            </h2>
+            <span class="badge badge-green" id="totalTasksEarnedBadge" aria-live="polite">0 Tasks Completed</span>
           </div>
-          <div class="log-box" id="providerTaskLog"></div>
-        </div>
+          <div class="log-box" id="providerTaskLog" aria-live="polite"></div>
+        </section>
       </div>
     </div>
 
     <!-- Provider Earnings Ledger Table -->
-    <div class="card">
+    <section class="card" aria-labelledby="ledgerTitle">
       <div class="card-header">
-        <div class="card-title">Per-Task Compute-Seconds Billing Ledger</div>
-        <span style="font-size: 0.8rem; color: var(--text-muted);">Simulated micro-billing: credits provider per verified compute-second</span>
+        <h2 class="card-title" id="ledgerTitle">
+          <span class="section-index">07 /</span>
+          <span>Per-Task Compute-Seconds Billing Ledger</span>
+        </h2>
+        <span class="text-xs text-muted">Simulated micro-billing: credits provider per verified compute-second</span>
       </div>
       <div style="overflow-x: auto;">
         <table>
@@ -202,7 +238,7 @@
           <tbody id="providerLedgerBody"></tbody>
         </table>
       </div>
-    </div>
+    </section>
   </main>
 
   <script>
@@ -444,52 +480,52 @@
           actionHtml = `<span class="badge badge-green">COMPLETED (100%)</span>`;
         } else if (myBooking) {
           actionHtml = `
-            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
+            <div class="stack-sm" style="align-items: flex-end;">
               <span class="badge badge-amber">EXECUTING ON YOUR PC (${pct}%)</span>
-              <button class="btn btn-outline" style="padding:3px 9px; font-size:0.74rem;" onclick="cancelBooking(${j.id})">
+              <button type="button" class="btn btn-outline btn-sm" onclick="cancelBooking(${j.id})">
                 Release / Unbook
               </button>
             </div>
           `;
         } else if (!hasGpuWorker) {
           actionHtml = `
-            <button class="btn btn-danger" style="margin-top:6px; padding:5px 10px; font-size:0.75rem; opacity:0.75; cursor:not-allowed;" disabled title="A dedicated NVIDIA GPU (>= 1 GB VRAM) is required to accept jobs on Nexus Compute">
+            <button type="button" class="btn btn-danger btn-sm mt-sm" disabled title="A dedicated NVIDIA GPU (>= 1 GB VRAM) is required to accept jobs on Nexus Compute">
               ✗ Dedicated GPU Required
             </button>
           `;
         } else if (lockedByOtherJob) {
           actionHtml = `
-            <button class="btn btn-outline" style="margin-top:6px; padding:5px 10px; font-size:0.76rem; opacity:0.55; cursor:not-allowed;" disabled title="Finish or release Job #${activeBookedJob.id} first">
+            <button type="button" class="btn btn-outline btn-sm mt-sm" disabled title="Finish or release Job #${activeBookedJob.id} first">
               Finish Job #${activeBookedJob.id} First
             </button>
           `;
         } else {
           actionHtml = `
-            <button class="btn btn-emerald" style="margin-top:6px; padding:6px 12px; font-size:0.8rem;" onclick="acceptAndBookJob(${j.id})">
+            <button type="button" class="btn btn-emerald btn-sm mt-sm" onclick="acceptAndBookJob(${j.id})">
               Accept &amp; Execute Job
             </button>
           `;
         }
 
         return `
-          <div style="padding: 12px; background: var(--bg-card-alt); border: 1px solid ${myBooking ? 'rgba(245,158,11,0.65)' : 'var(--border)'}; border-radius: 8px; margin-bottom: 10px;">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+          <div class="job-item ${myBooking ? 'job-item-active' : ''}">
+            <div class="row-between" style="align-items: flex-start;">
               <div style="flex: 1; min-width: 220px;">
-                <div style="font-weight: 700; font-size: 0.95rem;">
-                  Job #${j.id}: ${j.title}
+                <div class="text-light">
+                  <strong>Job #${j.id}: ${j.title}</strong>
                 </div>
-                <div style="font-size: 0.8rem; color: #93c5fd; margin-top: 2px;">
-                  Calculation: <strong>${calcDesc}</strong> (<code>${j.task_type}</code>)
+                <div class="text-xs text-accent mt-sm">
+                  Calculation: <strong>${calcDesc}</strong> (<code class="inline-code">${j.task_type}</code>)
                 </div>
-                <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">
-                  Company: <strong>${j.company_name}</strong> · Progress: ${j.completed_tasks}/${j.total_tasks} tasks (${pct}%) · Window: <code>${j.window_start}–${j.window_end}</code>
+                <div class="text-xs text-muted mt-sm">
+                  Company: <strong>${j.company_name}</strong> · Progress: ${j.completed_tasks}/${j.total_tasks} tasks (${pct}%) · Window: <code class="inline-code">${j.window_start}–${j.window_end}</code>
                 </div>
-                <div class="progress-track" style="margin-top: 6px; height: 7px;">
+                <div class="progress-track mt-sm">
                   <div class="progress-fill" style="width: ${pct}%;"></div>
                 </div>
               </div>
               <div style="text-align: right;">
-                <div style="font-family: var(--mono); font-size: 1.1rem; font-weight: 700; color: #34d399;">
+                <div class="mono text-accent" style="font-size: var(--text-lg); font-weight: var(--weight-extrabold);">
                   $${j.price_per_hour.toFixed(2)}/hr
                 </div>
                 ${actionHtml}
@@ -505,7 +541,7 @@
           : (ev.level === 'BILLING' || ev.level === 'SUCCESS' || ev.level === 'VERIFY' ? 'badge-green'
           : (ev.level === 'WARN' ? 'badge-amber' : 'badge-blue'));
         return `<div class="log-line">
-          <span style="color:var(--text-muted);">${ev.timestamp}</span>
+          <span class="log-time">${ev.timestamp}</span>
           <span class="badge ${badgeClass}">${ev.level}</span>
           <span>${ev.message}</span>
         </div>`;
@@ -515,17 +551,17 @@
       document.getElementById('totalTasksEarnedBadge').textContent = `${myLedger.length} Verified Tasks Paid`;
       const lBody = document.getElementById('providerLedgerBody');
       if (myLedger.length === 0) {
-        lBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No tasks billed yet. Click "Accept &amp; Execute Job" above!</td></tr>`;
+        lBody.innerHTML = `<tr><td colspan="7" class="text-muted" style="text-align:center;">No tasks billed yet. Click "Accept &amp; Execute Job" above.</td></tr>`;
       } else {
         lBody.innerHTML = myLedger.map(l => `
           <tr>
-            <td style="font-family:var(--mono);">#${l.id}</td>
-            <td style="font-family:var(--mono);">Job #${l.job_id}</td>
-            <td style="font-family:var(--mono); color:#93c5fd;">${l.task_id}</td>
+            <td class="mono">#${l.id}</td>
+            <td class="mono">Job #${l.job_id}</td>
+            <td class="mono text-light">${l.task_id}</td>
             <td>${l.company_name}</td>
-            <td style="font-family:var(--mono);">${l.compute_seconds.toFixed(3)}s</td>
-            <td style="font-family:var(--mono);">$${l.price_per_hour.toFixed(2)}/hr</td>
-            <td style="font-family:var(--mono); color:#34d399; font-weight:700;">+$${l.amount.toFixed(4)}</td>
+            <td class="mono">${l.compute_seconds.toFixed(3)}s</td>
+            <td class="mono">$${l.price_per_hour.toFixed(2)}/hr</td>
+            <td class="mono text-accent"><strong>+$${l.amount.toFixed(4)}</strong></td>
           </tr>
         `).join('');
       }

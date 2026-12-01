@@ -489,87 +489,285 @@ def company_server_dashboard():
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Company Backend Server (Laptop C) — Nexus Compute Client</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;800;900&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#0b0f19; --card:#131a2a; --alt:#182136; --border:#26324d; --text:#f1f5f9; --muted:#94a3b8; --blue:#3b82f6; --green:#10b981; --amber:#f59e0b; --red:#ef4444; --mono: ui-monospace, Menlo, Consolas, monospace; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:Inter,system-ui,sans-serif; padding:20px; max-width:1200px; margin:0 auto; }
-    .header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:18px; }
-    .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:0.76rem; font-weight:700; font-family:var(--mono); }
-    .b-blue { background:rgba(59,130,246,0.18); color:#60a5fa; border:1px solid rgba(59,130,246,0.4); }
-    .b-green { background:rgba(16,185,129,0.18); color:#34d399; border:1px solid rgba(16,185,129,0.4); }
-    .b-amber { background:rgba(245,158,11,0.18); color:#fbbf24; border:1px solid rgba(245,158,11,0.4); }
-    .b-red { background:rgba(239,68,68,0.18); color:#f87171; border:1px solid rgba(239,68,68,0.4); }
-    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
-    @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:16px; }
-    h2 { font-size:1rem; margin-bottom:10px; }
-    label { display:block; font-size:0.78rem; color:var(--muted); margin-bottom:4px; }
-    input, textarea, select { width:100%; background:#070a12; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px; font-family:var(--mono); font-size:0.8rem; margin-bottom:10px; }
-    .btn { padding:10px 16px; border:none; border-radius:7px; font-weight:700; cursor:pointer; color:#fff; font-size:0.86rem; }
-    .btn-blue { background:var(--blue); }
-    .btn-green { background:var(--green); }
-    .log-box { background:#070a12; border:1px solid var(--border); border-radius:8px; padding:10px; max-height:260px; overflow-y:auto; font-family:var(--mono); font-size:0.78rem; }
-    .log-row { padding:4px 0; border-bottom:1px solid rgba(38,50,77,0.4); }
-    table { width:100%; border-collapse:collapse; font-size:0.83rem; }
-    th, td { text-align:left; padding:8px; border-bottom:1px solid var(--border); }
-    th { color:var(--muted); font-size:0.74rem; text-transform:uppercase; }
+    :root {
+      --bg: #09090A;
+      --color-2: #8B8B90;
+      --color-3: #ECEAE4;
+      --color-4: #D4FF3F;
+      --color-5: #FFFFFF;
+      --surface-subtle: rgba(236, 234, 228, 0.03);
+      --surface-elevated: rgba(236, 234, 228, 0.06);
+      --surface-accent-soft: rgba(212, 255, 63, 0.10);
+      --border-hairline: rgba(236, 234, 228, 0.16);
+      --border-strong: rgba(236, 234, 228, 0.28);
+      --border-accent: rgba(212, 255, 63, 0.45);
+      --font-display: "Big Shoulders Display", sans-serif;
+      --font-sans: "Familjen Grotesk", sans-serif;
+      --font-serif: "Times New Roman", Times, serif;
+      --radius-none: 0px;
+      --radius-md: 999px;
+      --motion-color-fast: color 0.2s;
+      --motion-transform-base: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --motion-stroke-slow: -webkit-text-stroke-color 0.5s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--color-3);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 25.5px;
+      padding: 24px 32px 77px;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--color-4);
+      outline-offset: 2px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 24px;
+    }
+    .kicker {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      line-height: 22.5px;
+      color: var(--color-2);
+      display: block;
+      margin-top: 8px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: 58px;
+      font-weight: 900;
+      line-height: 63.8px;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+      color: var(--color-5);
+      margin-top: 4px;
+    }
+    .hero-outline {
+      display: inline-block;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--color-3);
+      transition: var(--motion-stroke-slow);
+    }
+    .header:hover .hero-outline {
+      -webkit-text-stroke-color: var(--color-4);
+      transform: translateX(4px);
+    }
+    .endpoint-meta {
+      text-align: right;
+      font-size: 13px;
+      line-height: 19.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-2);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 19.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+    .b-blue { background: var(--surface-elevated); color: var(--color-3); border: 1px solid var(--border-strong); }
+    .b-green { background: var(--surface-accent-soft); color: var(--color-4); border: 1px solid var(--border-accent); }
+    .b-amber { background: var(--bg); color: var(--color-4); border: 1px dashed var(--color-4); }
+    .b-red { background: var(--color-5); color: var(--bg); border: 1px solid var(--color-5); font-weight: 800; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      body { padding: 16px; }
+      .endpoint-meta { text-align: left; }
+    }
+    .card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-none);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .card-accent {
+      border-top: 2px solid var(--color-4);
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 34px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--color-5);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      line-height: 19.5px;
+      font-weight: 500;
+      color: var(--color-2);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--color-3);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-none);
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      line-height: 22.5px;
+      margin-bottom: 12px;
+      transition: var(--motion-color-fast);
+    }
+    input:hover:not(:disabled), textarea:hover:not(:disabled), select:hover:not(:disabled) {
+      border-color: var(--color-3);
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--color-4);
+    }
+    input:disabled, textarea:disabled, select:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 15px;
+      line-height: 22.5px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--motion-color-fast), var(--motion-transform-base);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-green { background: var(--color-4); color: var(--bg); border-color: var(--color-4); }
+    .btn-green:hover:not(:disabled) { background: var(--color-5); border-color: var(--color-5); transform: translateY(-1px); }
+    .btn-blue { background: transparent; color: var(--color-3); border-color: var(--border-strong); }
+    .btn-blue:hover:not(:disabled) { border-color: var(--color-4); color: var(--color-4); background: var(--surface-accent-soft); }
+    .log-box {
+      background: var(--bg);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-none);
+      padding: 14px;
+      max-height: 280px;
+      overflow-y: auto;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      line-height: 19.5px;
+    }
+    .log-row {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .log-row:last-child { border-bottom: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22.5px; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-hairline); vertical-align: middle; }
+    th { color: var(--color-2); font-size: 13px; line-height: 19.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+    tbody tr:hover { background: var(--surface-subtle); }
+    .mono { font-variant-numeric: tabular-nums; }
+    .text-accent { color: var(--color-4); }
+    .text-muted { color: var(--color-2); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="header">
+  <header class="header">
     <div>
       <span class="badge b-blue">LAPTOP C — STANDALONE AI COMPANY BACKEND</span>
-      <h1 style="font-size:1.3rem; margin-top:6px;">NeuroCorp Production Compute Server</h1>
+      <span class="kicker">External Production Client &amp; Local NumPy Verifier</span>
+      <h1>NeuroCorp <span class="hero-outline">Compute Server</span></h1>
     </div>
-    <div style="text-align:right; font-family:var(--mono); font-size:0.8rem;">
-      <div>PUBLIC_URL: <strong id="pubUrl" style="color:#34d399;">detecting...</strong></div>
-      <div>COORDINATOR_URL: <strong id="coordUrl" style="color:#60a5fa;">detecting...</strong></div>
+    <div class="endpoint-meta">
+      <div>PUBLIC_URL: <strong id="pubUrl" class="text-accent">detecting...</strong></div>
+      <div>COORDINATOR_URL: <strong id="coordUrl" style="color: var(--color-3);">detecting...</strong></div>
     </div>
-  </div>
+  </header>
 
-  <div class="grid">
-    <div class="card" style="margin-bottom:0;">
-      <h2>Dump Calculation to Nexus Compute Coordinator (POST /submit-workload)</h2>
-      <label>Workload Title</label>
-      <input id="wlTitle" value="Laptop C Quant Tensor Multiply (A × B)" />
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <div>
-          <label>Matrix A (JSON 2D array)</label>
-          <textarea id="matA" rows="4">[[3,1,4,2],[0,5,2,1],[2,3,6,0],[1,4,0,5]]</textarea>
+  <main>
+    <div class="grid">
+      <section class="card card-accent" style="margin-bottom:0;" aria-labelledby="dumpFormHeading">
+        <h2 id="dumpFormHeading">Dump Calculation to Coordinator</h2>
+        <label for="wlTitle">Workload Title</label>
+        <input id="wlTitle" value="Laptop C Quant Tensor Multiply (A × B)" />
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div>
+            <label for="matA">Matrix A (JSON 2D array)</label>
+            <textarea id="matA" rows="4">[[3,1,4,2],[0,5,2,1],[2,3,6,0],[1,4,0,5]]</textarea>
+          </div>
+          <div>
+            <label for="matB">Matrix B (JSON 2D array)</label>
+            <textarea id="matB" rows="4">[[2,0,1,3],[1,4,2,0],[0,2,5,1],[3,1,0,4]]</textarea>
+          </div>
         </div>
-        <div>
-          <label>Matrix B (JSON 2D array)</label>
-          <textarea id="matB" rows="4">[[2,0,1,3],[1,4,2,0],[0,2,5,1],[3,1,0,4]]</textarea>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-green" onclick="submitMatmul()">Dump MatMul to Coordinator &rarr;</button>
+          <button type="button" class="btn btn-blue" onclick="submitTraining()">Dump 8-Round MLP Training &rarr;</button>
         </div>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-green" onclick="submitMatmul()">Dump MatMul to Coordinator &rarr;</button>
-        <button class="btn btn-blue" onclick="submitTraining()">Dump 8-Round MLP Training &rarr;</button>
-      </div>
+      </section>
+
+      <section class="card" style="margin-bottom:0;" aria-labelledby="lifecycleLogHeading">
+        <h2 id="lifecycleLogHeading">Live Lifecycle Log</h2>
+        <div class="log-box" id="logBox" aria-live="polite"></div>
+      </section>
     </div>
 
-    <div class="card" style="margin-bottom:0;">
-      <h2>Live Lifecycle Log (Sent &rarr; Job ID &rarr; Computing &rarr; Received &rarr; Verified)</h2>
-      <div class="log-box" id="logBox"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Submitted Workloads &amp; Local NumPy Verification Results</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Job ID</th>
-          <th>Title &amp; Type</th>
-          <th>Stage / Progress</th>
-          <th>Retrieval Channel</th>
-          <th>Local Verification</th>
-          <th>Returned Output Preview</th>
-        </tr>
-      </thead>
-      <tbody id="jobsBody"></tbody>
-    </table>
-  </div>
+    <section class="card" aria-labelledby="submittedWorkloadsHeading">
+      <h2 id="submittedWorkloadsHeading">Submitted Workloads &amp; Local NumPy Verification</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Job ID</th>
+              <th>Title &amp; Type</th>
+              <th>Stage / Progress</th>
+              <th>Retrieval Channel</th>
+              <th>Local Verification</th>
+              <th>Returned Output Preview</th>
+            </tr>
+          </thead>
+          <tbody id="jobsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 
   <script>
     async function submitMatmul() {
@@ -607,39 +805,39 @@ def company_server_dashboard():
 
         document.getElementById('logBox').innerHTML = data.logs.map(l => `
           <div class="log-row">
-            <span style="color:var(--muted);">${l.time}</span>
+            <span class="text-muted">${l.time}</span>
             <span class="badge ${l.stage.includes('MATCH') ? 'b-green' : (l.stage.includes('ERROR') || l.stage.includes('MISMATCH') ? 'b-red' : 'b-blue')}">${l.stage}</span>
-            ${l.job_id ? `<strong>#${l.job_id}</strong> ` : ''}${l.message}
+            <span>${l.job_id ? `<strong>#${l.job_id}</strong> ` : ''}${l.message}</span>
           </div>
-        `).join('') || '<div style="color:var(--muted);">No workloads submitted yet. Click a button on the left!</div>';
+        `).join('') || '<div class="text-muted">No workloads submitted yet. Click a button on the left.</div>';
 
         document.getElementById('jobsBody').innerHTML = data.jobs.map(j => {
           const ver = j.verification;
           const verHtml = ver
-            ? `<span class="badge ${ver.verdict === 'MATCH' ? 'b-green' : 'b-red'}">${ver.verdict}</span><div style="font-size:0.74rem; color:var(--muted); margin-top:3px;">${ver.detail}</div>`
+            ? `<span class="badge ${ver.verdict === 'MATCH' ? 'b-green' : 'b-red'}">${ver.verdict}</span><div class="text-muted" style="font-size:13px; margin-top:4px;">${ver.detail}</div>`
             : `<span class="badge b-amber">WAITING...</span>`;
           const chanHtml = (j.received_channels && j.received_channels.length)
             ? j.received_channels.map(c => `<span class="badge b-blue">${c.toUpperCase()}</span>`).join(' ')
-            : `<span style="color:var(--muted);">Polling...</span>`;
-          let outHtml = '<span style="color:var(--muted);">Computing on GPU Provider...</span>';
+            : `<span class="text-muted">Polling...</span>`;
+          let outHtml = '<span class="text-muted">Computing on GPU Provider...</span>';
           if (j.result) {
             if (j.result.c_top_left_4x4) {
-              outHtml = `<code style="color:#34d399; font-size:0.75rem;">C = ${JSON.stringify(j.result.c_top_left_4x4)}</code>`;
+              outHtml = `<code class="text-accent mono" style="font-size:13px;">C = ${JSON.stringify(j.result.c_top_left_4x4)}</code>`;
             } else if (j.result.final_accuracy_pct !== undefined) {
-              outHtml = `<code style="color:#34d399; font-size:0.75rem;">Acc: ${j.result.final_accuracy_pct}% | Loss: ${j.result.final_loss}</code>`;
+              outHtml = `<code class="text-accent mono" style="font-size:13px;">Acc: ${j.result.final_accuracy_pct}% | Loss: ${j.result.final_loss}</code>`;
             }
           }
           return `
             <tr>
-              <td style="font-family:var(--mono); font-weight:700;">#${j.job_id}</td>
+              <td class="mono"><strong>#${j.job_id}</strong></td>
               <td><strong>${j.title}</strong><br/><span class="badge b-blue">${j.task_type}</span></td>
-              <td><span class="badge ${j.status === 'completed' ? 'b-green' : 'b-amber'}">${j.stage}</span><div style="font-size:0.74rem; color:var(--muted);">${j.completed_tasks}/${j.total_tasks} tasks</div></td>
+              <td><span class="badge ${j.status === 'completed' ? 'b-green' : 'b-amber'}">${j.stage}</span><div class="text-muted" style="font-size:13px; margin-top:4px;">${j.completed_tasks}/${j.total_tasks} tasks</div></td>
               <td>${chanHtml}</td>
               <td>${verHtml}</td>
               <td>${outHtml}</td>
             </tr>
           `;
-        }).join('') || '<tr><td colspan="6" style="text-align:center; color:var(--muted);">No workloads dumped yet.</td></tr>';
+        }).join('') || '<tr><td colspan="6" class="text-muted" style="text-align:center;">No workloads dumped yet.</td></tr>';
       } catch (e) {}
     }
     refresh();

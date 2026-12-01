@@ -3,95 +3,134 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nexus Compute — Distributed Compute & Idle GPU Marketplace</title>
+  <title>Nexus Compute — Distributed Compute &amp; Idle GPU Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;800;900&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-badge">Nexus Compute v1.0</span>
-      <span>Peer-to-Peer AI Compute Marketplace & Coordinator</span>
+      <span class="brand-wordmark">Nexus Compute</span>
+      <span class="brand-badge">v1.0</span>
+      <span class="brand-subtitle">Peer-to-Peer AI Compute Marketplace &amp; Coordinator</span>
     </div>
-    <div class="nav-links">
-      <a class="nav-pill active" href="/">Demo Hub</a>
+    <nav class="nav-links" aria-label="Primary portal navigation">
+      <a class="nav-pill active" href="/" aria-current="page">Demo Hub</a>
       <a class="nav-pill" href="/company">AI Company Portal (Laptop A)</a>
       <a class="nav-pill" href="/provider">PC Provider Portal (Laptop B)</a>
-    </div>
+    </nav>
   </header>
 
   <main class="container">
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">
-          <span>Two-Laptop Live Wi-Fi / Hotspot Demo Control Center</span>
-        </div>
-        <span class="badge badge-green" id="serverClockBadge">Server Time: --:--</span>
+    <section class="page-hero" aria-labelledby="hubHeroTitle">
+      <div class="hero-kicker-row">
+        <span class="editorial-kicker">Two-Laptop Live Wi-Fi / Hotspot Demo Control Center</span>
+        <span class="badge badge-green" id="serverClockBadge" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Server Time: --:--</span>
+        </span>
       </div>
-      <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px;">
-        Rent out idle PC GPU/RAM to AI companies with cryptographic task signing (<code style="color:#93c5fd;">matmul_chunk</code>, <code style="color:#93c5fd;">gradient_step</code>),
+
+      <h1 class="hero-display" id="hubHeroTitle">
+        DISTRIBUTED COMPUTE<br />
+        <span class="hero-outline">IDLE GPU MARKETPLACE</span>
+      </h1>
+
+      <p class="hero-lead">
+        Rent out idle PC GPU and RAM to AI companies with cryptographic task signing
+        (<code class="inline-code">matmul_chunk</code>, <code class="inline-code">gradient_step</code>),
         zero-mount sandbox isolation, spot-check anti-cheat verification, and live per-second compute ledger billing.
       </p>
+    </section>
 
-      <div class="grid-2">
-        <div class="stat-box" style="border-color: rgba(59, 130, 246, 0.5);">
-          <div class="stat-label">Laptop A — AI Company & Coordinator Server</div>
-          <div style="font-size: 1.15rem; font-weight: 700; margin: 6px 0;">
-            Post Distributed AI Jobs & Watch Live Training Curves
-          </div>
-          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
-            Pre-seeded Company Account: <code>neurocorp</code> / <code>password123</code> ($250.00 balance)
+    <section class="grid-2 mb-lg" aria-label="Marketplace Portals">
+      <article class="stat-box stat-box-accent">
+        <div>
+          <div class="stat-label">Laptop A — AI Company &amp; Coordinator Server</div>
+          <h2 class="portal-headline">Post Distributed AI Jobs &amp; Watch Live Training Curves</h2>
+          <p class="text-sm text-muted mb-md">
+            Pre-seeded Company Account: <code class="inline-code">neurocorp</code> /
+            <code class="inline-code">password123</code> ($250.00 balance)
           </p>
+        </div>
+        <div>
           <a href="/company" class="btn btn-primary">Open AI Company Portal &rarr;</a>
         </div>
+      </article>
 
-        <div class="stat-box" style="border-color: rgba(16, 185, 129, 0.5);">
-          <div class="stat-label">Laptop B — PC Provider Portal & Privacy Proof</div>
-          <div style="font-size: 1.15rem; font-weight: 700; margin: 6px 0;">
-            Auto-Detect GPU/RAM, Book Jobs, Verify Zero-Disk Access & Earn
-          </div>
-          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
-            Pre-seeded Provider Account: <code>laptop_b_gamer</code> / <code>password123</code>
+      <article class="stat-box">
+        <div>
+          <div class="stat-label">Laptop B — PC Provider Portal &amp; Privacy Proof</div>
+          <h2 class="portal-headline">Auto-Detect GPU/RAM, Book Jobs, Verify Zero-Disk Access &amp; Earn</h2>
+          <p class="text-sm text-muted mb-md">
+            Pre-seeded Provider Account: <code class="inline-code">laptop_b_gamer</code> /
+            <code class="inline-code">password123</code>
           </p>
-          <a href="/provider" class="btn btn-emerald">Open PC Provider Portal &rarr;</a>
         </div>
-      </div>
-    </div>
+        <div>
+          <a href="/provider" class="btn btn-outline">Open PC Provider Portal &rarr;</a>
+        </div>
+      </article>
+    </section>
 
-    <div class="grid-2">
-      <div class="card">
+    <section class="grid-2" aria-label="Setup and Security Guarantees">
+      <article class="card">
         <div class="card-header">
-          <div class="card-title">Step-by-Step Two-Laptop Wi-Fi Setup</div>
-          <span class="badge badge-blue" id="lanIpBadge">Coordinator IP: detecting...</span>
+          <h2 class="card-title">
+            <span class="section-index">01 /</span>
+            <span>Step-by-Step Two-Laptop Wi-Fi Setup</span>
+          </h2>
+          <span class="badge badge-blue" id="lanIpBadge" aria-live="polite">Coordinator IP: detecting...</span>
         </div>
-        <div style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 10px;">
+
+        <p class="text-sm text-muted mb-sm">
           <strong>1. On Laptop B (Provider PC)</strong>, open the Provider Portal in a browser at:
-        </div>
-        <div class="code-block" id="portalUrlBlock">http://127.0.0.1:8000/provider</div>
+        </p>
+        <div class="code-block mb-md" id="portalUrlBlock">http://127.0.0.1:8000/provider</div>
 
-        <div style="font-size: 0.86rem; color: var(--text-muted); margin: 12px 0 8px;">
+        <p class="text-sm text-muted mb-sm">
           <strong>2. On Laptop B (or locally)</strong>, connect 1 or N outbound Worker Agents (no port forwarding required):
-        </div>
-        <div class="code-block" id="agentCmdBlock">python -m agent.worker --coordinator http://127.0.0.1:8000 --username laptop_b_gamer --password password123 --workers 2</div>
+        </p>
+        <div class="code-block mb-md" id="agentCmdBlock">python -m agent.worker --coordinator http://127.0.0.1:8000 --username laptop_b_gamer --password password123 --workers 2</div>
 
-        <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 10px;">
-          Tip: Pass <code>--workers 1</code> vs <code>--workers 4</code> to demonstrate live multi-worker speedup on Distributed Matrix Multiplication or Data-Parallel MLP Training!
-        </div>
-      </div>
+        <p class="text-xs text-muted">
+          Tip: Pass <code class="inline-code">--workers 1</code> vs <code class="inline-code">--workers 4</code>
+          to demonstrate live multi-worker speedup on Distributed Matrix Multiplication or Data-Parallel MLP Training.
+        </p>
+      </article>
 
-      <div class="card privacy-panel">
+      <article class="card privacy-panel">
         <div class="card-header">
-          <div class="card-title">Security & Privacy Guarantees (Zero Arbitrary Code)</div>
+          <h2 class="card-title">
+            <span class="section-index">02 /</span>
+            <span>Security &amp; Privacy Guarantees</span>
+          </h2>
           <span class="badge badge-green">Enforced by Design</span>
         </div>
-        <ul style="font-size: 0.86rem; color: var(--text-main); padding-left: 18px; display: flex; flex-direction: column; gap: 8px;">
-          <li><strong>Cryptographic Whitelist Only:</strong> Server NEVER sends code, pickle, or shell commands. Only HMAC-SHA256 signed tasks of types <code>matmul_chunk</code> and <code>gradient_step</code> are accepted.</li>
-          <li><strong>Pure Numeric Tensor AST Gate:</strong> The worker validates that every payload field is a nested numeric array of floats/ints before execution. Any file path or string is rejected immediately.</li>
-          <li><strong>Zero Host Filesystem Access:</strong> Docker container runs with <code>--read-only --network none --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL</code> and <strong>zero host volume mounts (<code>Mounts: []</code>)</strong>.</li>
-          <li><strong>Encrypted Wire Protocol:</strong> All WebSocket messages are encrypted & authenticated with Fernet (AES-128-CBC + HMAC-SHA256).</li>
-          <li><strong>Spot-Check Anti-Cheat Verifier:</strong> Coordinator recomputes sample tasks (or compares redundant runs) and slashes cheating workers automatically.</li>
+        <ul class="editorial-list">
+          <li>
+            <strong>Cryptographic Whitelist Only:</strong> Server NEVER sends code, pickle, or shell commands. Only HMAC-SHA256 signed tasks of types
+            <code class="inline-code">matmul_chunk</code> and <code class="inline-code">gradient_step</code> are accepted.
+          </li>
+          <li>
+            <strong>Pure Numeric Tensor AST Gate:</strong> The worker validates that every payload field is a nested numeric array of floats/ints before execution. Any file path or string is rejected immediately.
+          </li>
+          <li>
+            <strong>Zero Host Filesystem Access:</strong> Docker container runs with
+            <code class="inline-code">--read-only --network none --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL</code>
+            and <strong>zero host volume mounts (<code class="inline-code">Mounts: []</code>)</strong>.
+          </li>
+          <li>
+            <strong>Encrypted Wire Protocol:</strong> All WebSocket messages are encrypted &amp; authenticated with Fernet (AES-128-CBC + HMAC-SHA256).
+          </li>
+          <li>
+            <strong>Spot-Check Anti-Cheat Verifier:</strong> Coordinator recomputes sample tasks (or compares redundant runs) and slashes cheating workers automatically.
+          </li>
         </ul>
-      </div>
-    </div>
+      </article>
+    </section>
   </main>
 
   <script>
@@ -99,7 +138,8 @@
       try {
         const res = await fetch('/api/info');
         const info = await res.json();
-        document.getElementById('serverClockBadge').textContent = `Server Time: ${info.server_time_hhmm}`;
+        const clockEl = document.getElementById('serverClockBadge');
+        clockEl.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span>Server Time: ${info.server_time_hhmm}</span>`;
         document.getElementById('lanIpBadge').textContent = `Laptop A LAN IP: ${info.lan_ip}:${info.port || 8080}`;
         document.getElementById('portalUrlBlock').textContent = `${info.coordinator_http}/provider`;
         document.getElementById('agentCmdBlock').textContent =

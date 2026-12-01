@@ -4,151 +4,164 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Company Portal — Nexus Compute Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;800;900&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
+      <span class="brand-wordmark">Nexus Compute</span>
       <span class="brand-badge">Company Portal</span>
-      <span>Nexus Compute Distributed AI Compute Buyer Console</span>
+      <span class="brand-subtitle">Distributed AI Compute Buyer Console</span>
     </div>
-    <div class="nav-links">
-      <span class="badge badge-blue" id="companyUserBadge">Authenticating...</span>
-      <span class="badge badge-green" id="companyBalanceBadge">Wallet: $250.00</span>
+    <nav class="nav-links" aria-label="Company portal navigation">
+      <span class="badge badge-blue" id="companyUserBadge" aria-live="polite">Authenticating...</span>
+      <span class="badge badge-green" id="companyBalanceBadge" aria-live="polite">Wallet: $250.00</span>
       <a class="nav-pill" href="/">Demo Hub</a>
-      <a class="nav-pill active" href="/company">AI Company Portal</a>
+      <a class="nav-pill active" href="/company" aria-current="page">AI Company Portal</a>
       <a class="nav-pill" href="/provider">PC Provider Portal</a>
-    </div>
+    </nav>
   </header>
 
   <main class="container">
+    <!-- Compact Editorial Page Header -->
+    <section class="page-hero-compact" aria-labelledby="companyHeroTitle">
+      <div class="hero-kicker-row">
+        <span class="editorial-kicker">Laptop A — Coordinator &amp; Buyer Console</span>
+        <span class="badge badge-blue">JWT + Fernet Encrypted WS</span>
+      </div>
+      <h1 class="hero-display-compact" id="companyHeroTitle">
+        AI COMPANY <span class="hero-outline">PORTAL</span>
+      </h1>
+    </section>
+
     <!-- Top KPI Row -->
-    <div class="grid-4" style="margin-bottom: 18px;">
-      <div class="stat-box">
+    <section class="grid-4 mb-lg" aria-label="Live Compute KPIs">
+      <div class="stat-box stat-box-accent">
         <div class="stat-label">Connected Workers (Live)</div>
         <div class="stat-value" id="kpiWorkers">0</div>
-        <div style="font-size: 0.78rem; color: var(--text-muted);" id="kpiWorkersSub">Waiting for Laptop B agent</div>
+        <div class="stat-meta" id="kpiWorkersSub">Waiting for Laptop B agent</div>
       </div>
       <div class="stat-box">
         <div class="stat-label">Total Compute Delivered</div>
         <div class="stat-value" id="kpiComputeSec">0.00s</div>
-        <div style="font-size: 0.78rem; color: var(--text-muted);">Actual verified GPU/CPU seconds</div>
+        <div class="stat-meta">Actual verified GPU/CPU seconds</div>
       </div>
       <div class="stat-box">
         <div class="stat-label">Total Cost Spent</div>
-        <div class="stat-value" id="kpiTotalCost" style="color: #60a5fa;">$0.0000</div>
-        <div style="font-size: 0.78rem; color: var(--text-muted);">Per-second simulated ledger</div>
+        <div class="stat-value stat-value-accent" id="kpiTotalCost">$0.0000</div>
+        <div class="stat-meta">Per-second simulated ledger</div>
       </div>
       <div class="stat-box">
         <div class="stat-label">Spot-Checks / Cheats Caught</div>
         <div class="stat-value" id="kpiVerified">0 / 0</div>
-        <div style="font-size: 0.78rem; color: var(--text-muted);">Anti-cheat verification engine</div>
+        <div class="stat-meta">Anti-cheat verification engine</div>
       </div>
-    </div>
+    </section>
 
     <!-- External Company Server Connector & Live Calculation Dump Pipeline -->
-    <div class="card" style="border-color: rgba(59, 130, 246, 0.55); background: linear-gradient(180deg, rgba(59, 130, 246, 0.08), rgba(19, 26, 42, 0.96));">
+    <section class="card card-accent" aria-labelledby="connectorTitle">
       <div class="card-header">
-        <div class="card-title">
+        <h2 class="card-title" id="connectorTitle">
+          <span class="section-index">01 /</span>
           <span>Company Server Connector — Dump Calculation &rarr; Customer PC &rarr; Return Output</span>
-        </div>
+        </h2>
         <span class="badge badge-green">End-to-End Automated Pipeline</span>
       </div>
-      <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">
-        Connect your Company's internal server to dump calculations directly onto Nexus Compute. The Coordinator signs and dispatches the tensor blocks to the Customer's PC over WebSocket, verifies the Customer PC's output, and pushes the final computed result back to your Company Server webhook!
+      <p class="text-sm text-muted mb-md">
+        Connect your Company's internal server to dump calculations directly onto Nexus Compute. The Coordinator signs and dispatches the tensor blocks to the Customer's PC over WebSocket, verifies the Customer PC's output, and pushes the final computed result back to your Company Server webhook.
       </p>
 
       <div class="grid-2">
         <!-- Option A: Pull from Remote Company Server Endpoint (Laptop C) -->
-        <div class="stat-box" style="background: rgba(7, 10, 18, 0.75);">
-          <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; color: #93c5fd;">
-            1. Connect to Standalone Company Server (Laptop C)
-          </div>
-          <div class="grid-2" style="margin-bottom: 8px;">
+        <div class="sub-panel">
+          <h3 class="sub-panel-title">1. Connect to Standalone Company Server (Laptop C)</h3>
+          <div class="grid-2 mb-sm">
             <div class="form-group" style="margin-bottom: 0;">
-              <label>Company Server Base URL (Laptop C)</label>
+              <label for="companyServerBaseUrl">Company Server Base URL (Laptop C)</label>
               <input type="text" id="companyServerBaseUrl" placeholder="http://<LAPTOP_C_IP>:8080" oninput="onCompanyServerBaseChange()" />
             </div>
             <div class="form-group" style="margin-bottom: 0;">
-              <label>Preset Company Server Workloads</label>
+              <label for="presetServerSelect">Preset Company Server Workloads</label>
               <select id="presetServerSelect" onchange="onPresetServerChange()">
                 <option value="matmul">Laptop C: 4×4 Matrix Multiply Dump</option>
                 <option value="training">Laptop C: 8-Round MLP Training Dump</option>
               </select>
             </div>
           </div>
-          <div class="grid-2" style="margin-bottom: 8px;">
+          <div class="grid-2 mb-md">
             <div class="form-group" style="margin-bottom: 0;">
-              <label>Workload Endpoint URL (GET JSON Dump)</label>
+              <label for="remoteCompanyServerUrl">Workload Endpoint URL (GET JSON Dump)</label>
               <input type="text" id="remoteCompanyServerUrl" placeholder="http://<LAPTOP_C_IP>:8080/workload?kind=matmul" />
             </div>
             <div class="form-group" style="margin-bottom: 0;">
-              <label>Webhook Callback URL (POST Output Back)</label>
+              <label for="remoteCompanyCallbackUrl">Webhook Callback URL (POST Output Back)</label>
               <input type="text" id="remoteCompanyCallbackUrl" placeholder="http://<LAPTOP_C_IP>:8080/webhook/result" />
             </div>
           </div>
-          <button type="button" class="btn btn-emerald" style="width: 100%;" onclick="connectAndPullFromCompanyServer()">
+          <button type="button" class="btn btn-emerald btn-full" onclick="connectAndPullFromCompanyServer()">
             Connect to Company Server, Dump Calculation &amp; Send to Customer PC &rarr;
           </button>
         </div>
 
         <!-- Option B: Direct Push Webhook from Company Server + Live Pipeline Tracker -->
-        <div class="stat-box" style="background: rgba(7, 10, 18, 0.75);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-            <span style="font-weight: 700; font-size: 0.9rem; color: #34d399;">
-              2. Live Company Server &harr; Customer PC Pipeline Status
-            </span>
-            <span class="badge badge-blue" id="dumpCountBadge">0 Server Dumps</span>
+        <div class="sub-panel">
+          <div class="row-between mb-sm">
+            <h3 class="sub-panel-title" style="margin-bottom: 0;">2. Live Company Server &harr; Customer PC Pipeline Status</h3>
+            <span class="badge badge-blue" id="dumpCountBadge" aria-live="polite">0 Server Dumps</span>
           </div>
-          <div id="serverDumpsStatusBox" style="max-height: 155px; overflow-y: auto; font-size: 0.8rem; margin-bottom: 8px;">
-            <div style="color: var(--text-muted); padding: 8px; border: 1px dashed var(--border); border-radius: 6px;">
-              Click <strong>"Connect to Company Server, Dump Calculation &amp; Send to Customer PC"</strong> on the left (or run the <code>curl</code> webhook command below from any company server) to watch the calculation flow to the Customer's PC and return the output live!
+          <div id="serverDumpsStatusBox" class="mb-sm" style="max-height: 180px; overflow-y: auto;" aria-live="polite">
+            <div class="empty-state">
+              Click <strong>"Connect to Company Server, Dump Calculation &amp; Send to Customer PC"</strong> on the left (or run the <code class="inline-code">curl</code> webhook command below from any company server) to watch the calculation flow to the Customer's PC and return the output live.
             </div>
           </div>
-          <details style="font-size: 0.76rem; color: var(--text-muted);">
-            <summary style="cursor: pointer; user-select: none; color: #93c5fd;">
-              Show Direct Push Webhook Command (for Company Servers to POST dumps directly)
-            </summary>
-            <div class="code-block" id="companyWebhookCurl" style="margin-top: 6px; font-size: 0.73rem;"></div>
+          <details>
+            <summary>Show Direct Push Webhook Command (for Company Servers to POST dumps directly)</summary>
+            <div class="code-block mt-sm" id="companyWebhookCurl"></div>
           </details>
         </div>
       </div>
-    </div>
+    </section>
 
     <div class="grid-2">
-      <!-- Left Column: Post a New Job (with File Upload & Custom Calculation Input) + Connected Worker Nodes -->
+      <!-- Left Column: Post a New Job + Connected Worker Nodes -->
       <div>
-        <div class="card">
+        <section class="card" aria-labelledby="postJobTitle">
           <div class="card-header">
-            <div class="card-title">Post Distributed Compute Job & Upload Calculation / Data</div>
+            <h2 class="card-title" id="postJobTitle">
+              <span class="section-index">02 /</span>
+              <span>Post Distributed Compute Job</span>
+            </h2>
             <span class="badge badge-purple">Whitelisted Signed Tensor Ops</span>
           </div>
           <form id="postJobForm" onsubmit="submitNewJob(event)">
             <div class="form-group">
-              <label>Job Title</label>
+              <label for="jobTitle">Job Title</label>
               <input type="text" id="jobTitle" value="Custom Matrix Multiplication A×B Calculation" required />
             </div>
             <div class="grid-2">
               <div class="form-group">
-                <label>What Calculation Should the Provider PC Execute?</label>
+                <label for="jobTaskType">What Calculation Should the Provider PC Execute?</label>
                 <select id="jobTaskType" onchange="onTaskTypeChange()">
                   <option value="matmul_chunk">Matrix Multiplication (C = A × B Blocks)</option>
                   <option value="gradient_step">Neural Network Training (2-Layer MLP Backprop)</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Price per Compute-Hour ($/hr)</label>
+                <label for="jobPrice">Price per Compute-Hour ($/hr)</label>
                 <input type="number" step="0.10" min="0.50" id="jobPrice" value="4.20" required />
               </div>
             </div>
 
             <!-- Calculation / File Input Builder Box -->
-            <div style="background: var(--bg-card-alt); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
-                <label style="font-size: 0.84rem; font-weight: 700; color: #93c5fd;" id="calcInputTitle">
+            <div class="form-box">
+              <div class="row-between mb-sm">
+                <label for="calcSourceMode" id="calcInputTitle" style="margin-bottom: 0; color: var(--color-4);">
                   Specify Calculation / Upload Matrices (.csv or .json)
                 </label>
-                <select id="calcSourceMode" style="width: auto; padding: 4px 10px; font-size: 0.8rem;" onchange="onCalcSourceModeChange()">
+                <select id="calcSourceMode" style="width: auto;" onchange="onCalcSourceModeChange()">
                   <option value="custom_paste">Enter / Upload Custom Numbers or CSV File</option>
                   <option value="formula_hilbert">Formula Generator: Hilbert Matrix A[i,j]=1/(i+j+1)</option>
                   <option value="formula_fourier">Formula Generator: Trigonometric Wave cos(2i+j)×sin(i-2j)</option>
@@ -158,39 +171,39 @@
 
               <!-- Custom Matrix / Dataset Input or File Upload -->
               <div id="customPayloadBox">
-                <div class="form-group" style="margin-bottom: 8px;">
-                  <label style="font-size: 0.77rem;">Upload a <code>.csv</code> or <code>.json</code> Data File (auto-fills calculation below):</label>
-                  <input type="file" id="calcFileInput" accept=".csv,.json,.txt" onchange="handleFileUpload(event)" style="padding: 5px; font-size: 0.8rem;" />
+                <div class="form-group mb-sm">
+                  <label for="calcFileInput">Upload a <code class="inline-code">.csv</code> or <code class="inline-code">.json</code> Data File (auto-fills calculation below):</label>
+                  <input type="file" id="calcFileInput" accept=".csv,.json,.txt" onchange="handleFileUpload(event)" />
                 </div>
                 <div id="matrixInputsGrid" class="grid-2">
-                  <div class="form-group" style="margin-bottom: 4px;">
-                    <label style="font-size: 0.76rem;" id="boxALabel">Matrix A (CSV rows or JSON 2D array)</label>
-                    <textarea id="customMatrixA" rows="4" style="width:100%; background:#070a12; color:#f1f5f9; border:1px solid var(--border); border-radius:6px; padding:8px; font-family:var(--mono); font-size:0.78rem;">2, 4, 1, 3
+                  <div class="form-group" style="margin-bottom: var(--space-1);">
+                    <label for="customMatrixA" id="boxALabel">Matrix A (CSV rows or JSON 2D array)</label>
+                    <textarea id="customMatrixA" rows="4">2, 4, 1, 3
 0, 5, 2, 1
 3, 1, 6, 2
 4, 2, 0, 5</textarea>
                   </div>
-                  <div class="form-group" style="margin-bottom: 4px;" id="boxBContainer">
-                    <label style="font-size: 0.76rem;" id="boxBLabel">Matrix B (CSV rows or JSON 2D array)</label>
-                    <textarea id="customMatrixB" rows="4" style="width:100%; background:#070a12; color:#f1f5f9; border:1px solid var(--border); border-radius:6px; padding:8px; font-family:var(--mono); font-size:0.78rem;">1, 0, 2, 1
+                  <div class="form-group" style="margin-bottom: var(--space-1);" id="boxBContainer">
+                    <label for="customMatrixB" id="boxBLabel">Matrix B (CSV rows or JSON 2D array)</label>
+                    <textarea id="customMatrixB" rows="4">1, 0, 2, 1
 3, 2, 1, 0
 0, 4, 2, 3
 2, 1, 0, 4</textarea>
                   </div>
                 </div>
-                <div style="font-size: 0.74rem; color: var(--text-muted);" id="customHelpHint">
-                  The Coordinator splits your Matrices A &amp; B into signed numeric tensor blocks, sends them to the Provider PC over WebSocket, and verifies the assembled result C = A × B!
+                <div class="text-xs text-muted mt-sm" id="customHelpHint">
+                  The Coordinator splits your Matrices A &amp; B into signed numeric tensor blocks, sends them to the Provider PC over WebSocket, and verifies the assembled result C = A × B.
                 </div>
               </div>
 
               <!-- Dimension & Split Controls -->
-              <div class="grid-2" id="configFieldsContainer" style="margin-top: 8px;">
+              <div class="grid-2 mt-sm" id="configFieldsContainer">
                 <div class="form-group" style="margin-bottom: 0;">
-                  <label id="cfgLabel1">Matrix Dimension (N×N)</label>
+                  <label for="cfgVal1" id="cfgLabel1">Matrix Dimension (N×N)</label>
                   <input type="number" id="cfgVal1" value="4" min="2" max="512" />
                 </div>
                 <div class="form-group" style="margin-bottom: 0;">
-                  <label id="cfgLabel2">Parallel Block Grid Split (G×G tasks)</label>
+                  <label for="cfgVal2" id="cfgLabel2">Parallel Block Grid Split (G×G tasks)</label>
                   <input type="number" id="cfgVal2" value="2" min="1" max="16" />
                 </div>
               </div>
@@ -198,69 +211,82 @@
 
             <div class="grid-3">
               <div class="form-group">
-                <label>Hardware Requirement (Enforced)</label>
+                <label for="jobHardwareReq">Hardware Requirement (Enforced)</label>
                 <select id="jobHardwareReq" disabled>
                   <option value="gpu_only" selected>Dedicated GPU Required (CPU-only laptops blocked)</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Time Window Start (HH:MM)</label>
+                <label for="jobWinStart">Time Window Start (HH:MM)</label>
                 <input type="text" id="jobWinStart" value="00:00" required />
               </div>
               <div class="form-group">
-                <label>Time Window End (HH:MM)</label>
+                <label for="jobWinEnd">Time Window End (HH:MM)</label>
                 <input type="text" id="jobWinEnd" value="23:59" required />
               </div>
             </div>
             <input type="hidden" id="jobHours" value="1.0" />
 
-            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+            <button type="submit" class="btn btn-primary btn-full mt-sm">
               Send Signed Calculation Job to Nexus Compute Marketplace &rarr;
             </button>
           </form>
-        </div>
+        </section>
 
-        <div class="card">
+        <section class="card" aria-labelledby="workersTitle">
           <div class="card-header">
-            <div class="card-title">Connected Worker Nodes (1 to N Scaling)</div>
-            <span class="badge badge-blue" id="workerCountPill">0 Online</span>
+            <h2 class="card-title" id="workersTitle">
+              <span class="section-index">03 /</span>
+              <span>Connected Worker Nodes (1 to N Scaling)</span>
+            </h2>
+            <span class="badge badge-blue" id="workerCountPill" aria-live="polite">0 Online</span>
           </div>
-          <div id="workersListContainer" style="font-size: 0.85rem; color: var(--text-muted);">
-            No worker agents connected yet. Start <code>./run_agent.sh</code> on Laptop B!
+          <div id="workersListContainer" class="text-sm text-muted" aria-live="polite">
+            No worker agents connected yet. Start <code class="inline-code">./run_agent.sh</code> on Laptop B.
           </div>
-        </div>
+        </section>
       </div>
 
       <!-- Right Column: Live Loss Curve / Computed Output Matrix Preview & Telemetry -->
       <div>
-        <div class="card">
+        <section class="card" aria-labelledby="liveCurveTitle">
           <div class="card-header">
-            <div class="card-title">Live Calculation Result &amp; Training Curve</div>
-            <select id="selectedJobSelect" style="width: auto; min-width: 250px;" onchange="renderAll()"></select>
+            <h2 class="card-title" id="liveCurveTitle">
+              <span class="section-index">04 /</span>
+              <span>Live Calculation Result &amp; Curve</span>
+            </h2>
+            <label for="selectedJobSelect" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Select active job</label>
+            <select id="selectedJobSelect" style="width: auto; min-width: 240px;" onchange="renderAll()"></select>
           </div>
-          <div style="background: #070a12; border: 1px solid var(--border); border-radius: 8px; padding: 12px;">
-            <svg id="lossChartSvg" viewBox="0 0 580 220" style="width: 100%; height: 220px; display: block;"></svg>
+          <div class="chart-frame">
+            <svg id="lossChartSvg" viewBox="0 0 580 220" style="width: 100%; height: 220px; display: block;" role="img" aria-label="Live training loss and calculation block progress chart"></svg>
           </div>
-          <div id="selectedJobSummary" style="margin-top: 12px; font-size: 0.85rem; color: var(--text-muted);"></div>
+          <div id="selectedJobSummary" class="mt-md text-sm text-muted" aria-live="polite"></div>
           <!-- Live Computed Output Table (Shows actual C = A x B numbers or Trained Weights!) -->
-          <div id="computedOutputPreview" style="margin-top: 12px;"></div>
-        </div>
+          <div id="computedOutputPreview" class="mt-md" aria-live="polite"></div>
+        </section>
 
-        <div class="card">
+        <section class="card" aria-labelledby="eventLogTitle">
           <div class="card-header">
-            <div class="card-title">Live Coordinator &amp; Verification Stream</div>
+            <h2 class="card-title" id="eventLogTitle">
+              <span class="section-index">05 /</span>
+              <span>Live Coordinator &amp; Verification Stream</span>
+            </h2>
             <span class="badge badge-green">Fernet Encrypted WS</span>
           </div>
-          <div class="log-box" id="companyEventLog"></div>
-        </div>
+          <div class="log-box" id="companyEventLog" aria-live="polite"></div>
+        </section>
       </div>
     </div>
 
     <!-- All Posted Jobs Table -->
-    <div class="card">
+    <section class="card" aria-labelledby="jobsTableTitle">
       <div class="card-header">
-        <div class="card-title">Posted Jobs, Live Progress, Verification &amp; Result Download</div>
-        <span style="font-size: 0.8rem; color: var(--text-muted);">Tip: Click "Reset &amp; Re-Run" to benchmark 1 Worker vs N Workers speedup!</span>
+        <h2 class="card-title" id="jobsTableTitle">
+          <span class="section-index">06 /</span>
+          <span>Posted Jobs, Live Progress, Verification &amp; Result Download</span>
+        </h2>
+        <span class="text-xs text-muted">Tip: Click "Reset &amp; Re-Run" to benchmark 1 Worker vs N Workers speedup.</span>
       </div>
       <div style="overflow-x: auto;">
         <table>
@@ -280,7 +306,7 @@
           <tbody id="jobsTableBody"></tbody>
         </table>
       </div>
-    </div>
+    </section>
   </main>
 
   <script>
@@ -384,7 +410,7 @@
         document.getElementById('boxBContainer').style.display = 'block';
         document.getElementById('matrixInputsGrid').className = 'grid-2';
         document.getElementById('customHelpHint').textContent =
-          'The Coordinator splits your Matrices A & B into signed numeric tensor blocks, sends them to the Provider PC over WebSocket, and verifies the assembled result C = A × B!';
+          'The Coordinator splits your Matrices A & B into signed numeric tensor blocks, sends them to the Provider PC over WebSocket, and verifies the assembled result C = A × B.';
         document.getElementById('cfgLabel1').textContent = 'Matrix Dimension (N×N)';
         document.getElementById('cfgVal1').value = '4';
         document.getElementById('cfgLabel2').textContent = 'Parallel Block Grid Split (G×G tasks)';
@@ -588,25 +614,25 @@
           let outPreview = '';
           if (isReturned && d.output_summary) {
             if (d.output_summary.c_top_left_4x4) {
-              outPreview = `<div style="margin-top:4px; font-family:var(--mono); font-size:0.74rem; color:#34d399;">
+              outPreview = `<div class="mt-sm mono text-xs text-accent">
                 Customer PC (${d.computed_by_pc}) Returned Output C = ${JSON.stringify(d.output_summary.c_top_left_4x4)}
-                ${d.webhook_delivered ? `<span class="badge badge-blue" style="margin-left:4px;">Webhook Delivered @ ${d.webhook_received_at}</span>` : ''}
+                ${d.webhook_delivered ? `<span class="badge badge-blue" style="margin-left: var(--space-1);">Webhook Delivered @ ${d.webhook_received_at}</span>` : ''}
               </div>`;
             } else if (d.output_summary.final_accuracy_pct !== undefined) {
-              outPreview = `<div style="margin-top:4px; font-family:var(--mono); font-size:0.74rem; color:#34d399;">
+              outPreview = `<div class="mt-sm mono text-xs text-accent">
                 Customer PC (${d.computed_by_pc}) Returned Trained Weights (Accuracy: ${d.output_summary.final_accuracy_pct}%, Loss: ${d.output_summary.final_loss})
-                ${d.webhook_delivered ? `<span class="badge badge-blue" style="margin-left:4px;">Webhook Delivered @ ${d.webhook_received_at}</span>` : ''}
+                ${d.webhook_delivered ? `<span class="badge badge-blue" style="margin-left: var(--space-1);">Webhook Delivered @ ${d.webhook_received_at}</span>` : ''}
               </div>`;
             }
           }
           return `
-            <div style="padding: 8px 10px; background: var(--bg-card-alt); border: 1px solid ${isReturned ? 'rgba(16,185,129,0.5)' : 'var(--border)'}; border-radius: 6px; margin-bottom: 6px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+            <div class="dump-item ${isReturned ? 'job-item-active' : ''}">
+              <div class="row-between">
                 <strong>Job #${d.job_id}: ${d.title}</strong>
                 <span class="badge ${badgeCls}">${badgeTxt}</span>
               </div>
-              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
-                Dumped from: <code>${d.source_server}</code> &rarr; Customer PC: <strong>${d.routed_to_provider}</strong>
+              <div class="text-xs text-muted mt-sm">
+                Dumped from: <code class="inline-code">${d.source_server}</code> &rarr; Customer PC: <strong>${d.routed_to_provider}</strong>
               </div>
               ${outPreview}
             </div>
@@ -635,32 +661,32 @@
       document.getElementById('kpiComputeSec').textContent = `${totalSec.toFixed(2)}s`;
       document.getElementById('kpiTotalCost').textContent = `$${totalCost.toFixed(4)}`;
       document.getElementById('kpiVerified').innerHTML =
-        `<span style="color:#34d399;">${totalVer}</span> / <span style="color:${totalCheat > 0 ? '#f87171' : '#94a3b8'};">${totalCheat}</span>`;
+        `<span style="color:#D4FF3F;">${totalVer}</span> / <span style="color:${totalCheat > 0 ? '#FFFFFF' : '#8B8B90'};">${totalCheat}</span>`;
 
       const wContainer = document.getElementById('workersListContainer');
       if (workers.length === 0) {
         const port = latestState.port || 8080;
-        wContainer.innerHTML = `<div style="padding: 10px; border: 1px dashed var(--border); border-radius: 6px;">
+        wContainer.innerHTML = `<div class="empty-state">
           No worker agents connected yet. Start an outbound worker on Laptop B:<br/>
-          <code style="color:#93c5fd;">./run_agent.sh http://${latestState.lan_ip}:${port} 2</code>
+          <code class="inline-code">./run_agent.sh http://${latestState.lan_ip}:${port} 2</code>
         </div>`;
       } else {
         wContainer.innerHTML = workers.map(w => `
-          <div style="padding: 10px 12px; background: var(--bg-card-alt); border: 1px solid ${w.specs.has_gpu ? 'var(--border)' : 'rgba(239,68,68,0.5)'}; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div class="worker-item ${w.specs.has_gpu ? '' : 'worker-item-blocked'} row-between">
             <div>
-              <div style="font-weight: 700; color: var(--text-main);">
-                ${w.worker_id}
+              <div class="row-wrap">
+                <strong>${w.worker_id}</strong>
                 <span class="badge ${!w.specs.has_gpu ? 'badge-red' : (w.paused ? 'badge-red' : (w.busy ? 'badge-amber' : 'badge-green'))}">
                   ${!w.specs.has_gpu ? 'BLOCKED (NO DEDICATED GPU)' : (w.paused ? 'PAUSED (KILL SWITCH)' : (w.busy ? 'EXECUTING ' + w.current_task_id : 'GPU VERIFIED & READY'))}
                 </span>
               </div>
-              <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">
+              <div class="text-xs text-muted mt-sm">
                 Provider: <strong>${w.provider_username}</strong> · GPU: <strong>${w.specs.gpu_name}</strong> (${w.specs.vram_gb || 0} GB VRAM) · RAM: ${w.specs.ram_gb} GB
               </div>
             </div>
-            <div style="font-family: var(--mono); font-size: 0.78rem; text-align: right;">
+            <div class="mono text-xs text-light" style="text-align: right;">
               <div>Util: <strong>${w.telemetry.gpu_util_pct}%</strong> | Temp: <strong>${w.telemetry.gpu_temp_c}°C</strong></div>
-              <div>RAM: ${w.telemetry.ram_used_gb}/${w.telemetry.ram_total_gb} GB (${w.telemetry.ram_pct}%)</div>
+              <div class="text-muted">RAM: ${w.telemetry.ram_used_gb}/${w.telemetry.ram_total_gb} GB (${w.telemetry.ram_pct}%)</div>
             </div>
           </div>
         `).join('');
@@ -686,23 +712,23 @@
           : (j.status === 'running' ? 'badge-amber' : (j.status === 'booked' ? 'badge-blue' : 'badge-purple'));
         const bookingsTxt = (j.bookings && j.bookings.length > 0)
           ? j.bookings.map(b => `${b.provider_name} (${b.slot_start}–${b.slot_end})`).join(', ')
-          : '<span style="color:var(--text-muted)">Unbooked (Open)</span>';
+          : '<span class="text-muted">Unbooked (Open)</span>';
 
         return `
           <tr>
-            <td style="font-family:var(--mono); font-weight:700;">#${j.id}</td>
+            <td class="mono"><strong>#${j.id}</strong></td>
             <td>
-              <div style="font-weight:600;">${j.title}</div>
-              <span class="badge badge-blue" style="margin-top:4px;">${j.task_type}</span>
+              <div><strong>${j.title}</strong></div>
+              <span class="badge badge-blue mt-sm">${j.task_type}</span>
             </td>
-            <td style="font-family:var(--mono); font-size:0.8rem;">
+            <td class="mono text-xs">
               $${j.price_per_hour.toFixed(2)}/hr<br/>
-              <span style="color:var(--text-muted);">Win: ${j.window_start}–${j.window_end}</span>
+              <span class="text-muted">Win: ${j.window_start}–${j.window_end}</span>
             </td>
-            <td style="font-size:0.82rem;">${bookingsTxt}</td>
+            <td class="text-xs">${bookingsTxt}</td>
             <td><span class="badge ${statusBadge}">${j.status.toUpperCase()}</span></td>
             <td style="min-width:160px;">
-              <div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:4px; font-family:var(--mono);">
+              <div class="row-between text-xs mono mb-sm">
                 <span>${j.completed_tasks}/${j.total_tasks} tasks</span>
                 <span>${pct}%</span>
               </div>
@@ -710,20 +736,20 @@
                 <div class="progress-fill" style="width:${pct}%;"></div>
               </div>
             </td>
-            <td style="font-family:var(--mono); font-size:0.82rem;">
+            <td class="mono text-xs">
               <span class="badge badge-green">${j.verified_count} OK</span>
               ${j.cheating_detected > 0 ? `<span class="badge badge-red">${j.cheating_detected} Caught!</span>` : ''}
             </td>
-            <td style="font-family:var(--mono); font-size:0.82rem;">
+            <td class="mono text-xs">
               ${j.total_compute_sec.toFixed(2)}s<br/>
-              <span style="color:#60a5fa;">$${j.total_cost.toFixed(4)}</span>
+              <span class="text-accent">$${j.total_cost.toFixed(4)}</span>
             </td>
             <td>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <a class="btn btn-outline" style="padding:5px 10px; font-size:0.78rem;" href="/api/jobs/${j.id}/download" target="_blank">
+              <div class="row-wrap">
+                <a class="btn btn-outline btn-sm" href="/api/jobs/${j.id}/download" target="_blank">
                   Download Result
                 </a>
-                <button class="btn btn-outline" style="padding:5px 10px; font-size:0.78rem;" onclick="resetJob(${j.id})">
+                <button class="btn btn-outline btn-sm" onclick="resetJob(${j.id})">
                   Reset &amp; Re-Run
                 </button>
               </div>
@@ -738,7 +764,7 @@
           : (ev.level === 'VERIFY' || ev.level === 'SUCCESS' ? 'badge-green'
           : (ev.level === 'TRAIN' || ev.level === 'BILLING' ? 'badge-blue' : 'badge-amber'));
         return `<div class="log-line">
-          <span style="color:var(--text-muted);">${ev.timestamp}</span>
+          <span class="log-time">${ev.timestamp}</span>
           <span class="badge ${badgeClass}">${ev.level}</span>
           <span>${ev.message}</span>
         </div>`;
@@ -747,8 +773,8 @@
 
     function formatMatrixHtml(mat) {
       if (!mat || !mat.length) return '';
-      return `<table style="width:auto; background:#070a12; border:1px solid var(--border); border-radius:6px; font-family:var(--mono); font-size:0.78rem;">` +
-        mat.map(row => `<tr>` + row.map(v => `<td style="padding:4px 8px; border:1px solid #1e293b; text-align:right; color:#34d399;">${Number(v).toFixed(2)}</td>`).join('') + `</tr>`).join('') +
+      return `<table class="matrix-table">` +
+        mat.map(row => `<tr>` + row.map(v => `<td>${Number(v).toFixed(2)}</td>`).join('') + `</tr>`).join('') +
         `</table>`;
     }
 
@@ -767,11 +793,11 @@
         const metrics = job.metrics || [];
         if (metrics.length === 0) {
           svg.innerHTML = `
-            <text x="290" y="105" text-anchor="middle" fill="#94a3b8" font-size="14" font-family="sans-serif">
+            <text x="290" y="105" text-anchor="middle" fill="#8B8B90" font-size="14" font-family="Familjen Grotesk, sans-serif">
               Waiting for Provider PC to accept Job #${job.id} and execute Round 1...
             </text>
-            <text x="290" y="130" text-anchor="middle" fill="#60a5fa" font-size="12" font-family="monospace">
-              (Go to PC Provider Portal & click "Accept & Book Time Slot" on Job #${job.id})
+            <text x="290" y="130" text-anchor="middle" fill="#D4FF3F" font-size="12" font-family="Familjen Grotesk, sans-serif">
+              (Go to PC Provider Portal &amp; click "Accept &amp; Execute Job" on Job #${job.id})
             </text>
           `;
         } else {
@@ -799,35 +825,35 @@
             const x = padL + ((m.round - 1) / Math.max(1, maxRound - 1)) * W;
             const yL = padT + (1 - (m.loss - minLoss) / (maxLoss - minLoss)) * H;
             const yA = padT + (1 - (m.accuracy / 100.0)) * H;
-            return `<circle cx="${x}" cy="${yL}" r="4" fill="#ef4444" /><circle cx="${x}" cy="${yA}" r="4" fill="#10b981" />`;
+            return `<circle cx="${x}" cy="${yL}" r="4" fill="#ECEAE4" /><circle cx="${x}" cy="${yA}" r="4" fill="#D4FF3F" />`;
           }).join('');
 
           const latest = metrics[metrics.length - 1];
           svg.innerHTML = `
-            <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + H}" stroke="#26324d" />
-            <line x1="${padL}" y1="${padT + H}" x2="${padL + W}" y2="${padT + H}" stroke="#26324d" />
-            <text x="${padL - 8}" y="${padT + 10}" text-anchor="end" fill="#94a3b8" font-size="11" font-family="monospace">${maxLoss.toFixed(1)}</text>
-            <text x="${padL - 8}" y="${padT + H}" text-anchor="end" fill="#94a3b8" font-size="11" font-family="monospace">0.0</text>
-            <text x="${padL + W + 6}" y="${padT + 10}" fill="#10b981" font-size="11" font-family="monospace">100%</text>
-            <text x="${padL + W + 6}" y="${padT + H}" fill="#10b981" font-size="11" font-family="monospace">0%</text>
-            <text x="${padL + W / 2}" y="212" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="sans-serif">
+            <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + H}" stroke="rgba(236, 234, 228, 0.28)" />
+            <line x1="${padL}" y1="${padT + H}" x2="${padL + W}" y2="${padT + H}" stroke="rgba(236, 234, 228, 0.28)" />
+            <text x="${padL - 8}" y="${padT + 10}" text-anchor="end" fill="#8B8B90" font-size="11" font-family="Familjen Grotesk, sans-serif">${maxLoss.toFixed(1)}</text>
+            <text x="${padL - 8}" y="${padT + H}" text-anchor="end" fill="#8B8B90" font-size="11" font-family="Familjen Grotesk, sans-serif">0.0</text>
+            <text x="${padL + W + 6}" y="${padT + 10}" fill="#D4FF3F" font-size="11" font-family="Familjen Grotesk, sans-serif">100%</text>
+            <text x="${padL + W + 6}" y="${padT + H}" fill="#D4FF3F" font-size="11" font-family="Familjen Grotesk, sans-serif">0%</text>
+            <text x="${padL + W / 2}" y="212" text-anchor="middle" fill="#8B8B90" font-size="11" font-family="Familjen Grotesk, sans-serif">
               Synchronous Data-Parallel SGD Round (${latest.round} / ${maxRound}) — Loss: ${latest.loss.toFixed(4)} | Accuracy: ${latest.accuracy}%
             </text>
-            <polyline fill="none" stroke="#ef4444" stroke-width="2.5" points="${ptsLoss}" />
-            <polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5,3" points="${ptsAcc}" />
+            <polyline fill="none" stroke="#ECEAE4" stroke-width="2.5" points="${ptsLoss}" />
+            <polyline fill="none" stroke="#D4FF3F" stroke-width="2.5" stroke-dasharray="5,3" points="${ptsAcc}" />
             ${circles}
           `;
         }
         sumEl.innerHTML = `
-          <span class="badge badge-red">Solid Red = Cross-Entropy Loss</span>
-          <span class="badge badge-green" style="margin-left:8px;">Dashed Green = Validation Accuracy %</span>
-          ${job.result ? `<span class="badge badge-blue" style="margin-left:8px;">Source: ${job.result.dataset_source || 'Dataset'}</span>` : ''}
+          <span class="badge badge-blue">Solid Bone = Cross-Entropy Loss</span>
+          <span class="badge badge-green" style="margin-left: var(--space-2);">Dashed Lime = Validation Accuracy %</span>
+          ${job.result ? `<span class="badge badge-purple" style="margin-left: var(--space-2);">Source: ${job.result.dataset_source || 'Dataset'}</span>` : ''}
         `;
         if (job.result && job.result.trained_weights) {
           previewEl.innerHTML = `
-            <div style="background:var(--bg-card-alt); border:1px solid var(--border); border-radius:8px; padding:10px; font-size:0.8rem;">
-              <div style="font-weight:700; color:#34d399; margin-bottom:4px;">✓ Trained Neural Network Output Ready (Final Accuracy: ${job.result.final_accuracy_pct}% | Final Loss: ${job.result.final_loss})</div>
-              <div style="color:var(--text-muted); font-family:var(--mono); font-size:0.75rem;">
+            <div class="sub-panel">
+              <div class="text-sm text-accent mb-sm"><strong>✓ Trained Neural Network Output Ready (Final Accuracy: ${job.result.final_accuracy_pct}% | Final Loss: ${job.result.final_loss})</strong></div>
+              <div class="text-xs text-muted mono">
                 Output Layer Biases (fc2.bias): [${job.result.trained_weights['fc2.bias'].map(v => Number(v).toFixed(4)).join(', ')}]
               </div>
             </div>
@@ -851,10 +877,10 @@
             const x = startX + c * (cellW + 8);
             const y = startY + r * (cellH + 8);
             rects += `
-              <rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" rx="5"
-                fill="${isDone ? 'rgba(16,185,129,0.28)' : '#131a2a'}"
-                stroke="${isDone ? '#10b981' : '#26324d'}" stroke-width="1.5" />
-              <text x="${x + cellW/2}" y="${y + cellH/2 + 4}" text-anchor="middle" fill="${isDone ? '#34d399' : '#94a3b8'}" font-size="11" font-family="monospace">
+              <rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" rx="0"
+                fill="${isDone ? 'rgba(212, 255, 63, 0.16)' : '#09090A'}"
+                stroke="${isDone ? '#D4FF3F' : 'rgba(236, 234, 228, 0.28)'}" stroke-width="1.5" />
+              <text x="${x + cellW/2}" y="${y + cellH/2 + 4}" text-anchor="middle" fill="${isDone ? '#D4FF3F' : '#8B8B90'}" font-size="11" font-family="Familjen Grotesk, sans-serif">
                 Block [${r},${c}] ${isDone ? '✓' : '…'}
               </text>
             `;
@@ -864,12 +890,12 @@
         if (job.result) {
           sumEl.innerHTML = `
             <span class="badge badge-green">Verified vs Local PyTorch: ${job.result.full_matrix_verified ? 'PASSED' : 'FAILED'} (Max Diff: ${job.result.full_matrix_max_error_vs_local})</span>
-            <span class="badge badge-blue" style="margin-left:8px;">${job.result.input_source || ''} | Wall Time: ${job.result.wall_time_seconds}s</span>
+            <span class="badge badge-blue" style="margin-left: var(--space-2);">${job.result.input_source || ''} | Wall Time: ${job.result.wall_time_seconds}s</span>
           `;
           previewEl.innerHTML = `
-            <div style="background:var(--bg-card-alt); border:1px solid var(--border); border-radius:8px; padding:10px; font-size:0.8rem;">
-              <div style="font-weight:700; color:#34d399; margin-bottom:6px;">
-                ✓ Computed Output Matrix C = A × B (Top-Left 4×4 Preview — Returned by Provider PC):
+            <div class="sub-panel">
+              <div class="text-sm text-accent mb-sm">
+                <strong>✓ Computed Output Matrix C = A × B (Top-Left 4×4 Preview — Returned by Provider PC):</strong>
               </div>
               ${formatMatrixHtml(job.result.c_top_left_4x4)}
             </div>
